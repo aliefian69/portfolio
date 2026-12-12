@@ -29,6 +29,8 @@ The site is plain HTML, CSS and JavaScript with no build step.
 
 - `index.html`, `app.js`, `style.css`: the page
 - `content.js`, `data.js`, `i18n.js`: project text in English and Indonesian
+- `latar.js`: the Art Deco background
+- `lemo-deco.js`: drawing engine from Lemo-Opuscar by LemoLab (MIT licence, notice in the file)
 - `assets/`: screenshots and AI-made videos and visuals
 - `demo/`: the two clickable demos
 

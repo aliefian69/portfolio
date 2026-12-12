@@ -71,12 +71,6 @@ window.CONTACT = { email: 'aliefianislami@gmail.com', whatsapp: '', linkedin: 'h
       data: t('Data and servers', 'Data dan server'),
       api: t('Channels and APIs', 'Kanal dan API')
     },
-    stat: {
-      a: t('systems built', 'sistem dibangun'),
-      b: t('built for clients', 'untuk klien'),
-      c: t('built for my own use', 'dipakai sendiri'),
-      d: t('AI videos and visuals', 'video dan visual AI')
-    },
     work: {
       title: t('The rest of the work', 'Karya lainnya'),
       sub: t('Pick a system and watch how it runs. Each card says whether it was client work, my own tool or a demo build.',

@@ -66,7 +66,7 @@ section[id], .about { scroll-margin-top: 76px; }
 .lang button[aria-pressed="true"] { background: var(--walnut); color: var(--brass-soft); }
 
 /* pembuka: foto pemilik, teks di sisi kiri yang kosong */
-.hero { position: relative; overflow: hidden; padding-bottom: 76px; background: #1a100a; }
+.hero { position: relative; overflow: hidden; background: #1a100a; }
 .hero-stage { position: relative; isolation: isolate; }
 .portrait { position: absolute; inset: 0; z-index: -1; }
 .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 82% 14%; }
@@ -119,11 +119,6 @@ h1.intro { animation-delay: .1s; } .sub.intro { animation-delay: .22s; } .action
 .used button { text-align: left; color: var(--cognac); text-decoration: underline; text-underline-offset: 4px; }
 .used button:hover { color: var(--ink); }
 
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line-d); padding-top: 34px; }
-.stats li { padding-inline: 22px; border-left: 1px solid var(--line-d); }
-.stats li:first-child { border-left: 0; padding-left: 0; }
-.stats b { display: block; font: 500 clamp(52px, 6.4vw, 92px)/1 var(--serif); color: var(--brass-soft); font-variant-numeric: lining-nums tabular-nums; }
-.stats span { display: block; margin-top: 8px; font-size: 14.5px; }
 
 /* bagian kertas vs bagian gelap */
 .sec { padding-block: 104px 120px; }
@@ -280,8 +275,6 @@ footer { border-top: 1px solid var(--line-d); background: #170f0a; padding-block
   .feat-shot { padding: 8px; }
   .skills { margin-top: 80px; }
   .skills dl > div { grid-template-columns: 1fr; }
-  .stats { grid-template-columns: repeat(2, 1fr); row-gap: 28px; }
-  .stats li:nth-child(3) { border-left: 0; padding-left: 0; }
   .card, .card.wide { grid-column: span 3; }
   .how li { position: static; grid-template-columns: 1fr; gap: 12px; padding: 30px 24px; }
   .nums { grid-template-columns: 1fr; }
@@ -349,3 +342,9 @@ footer { border-top: 1px solid var(--line-d); background: #170f0a; padding-block
   .card::after { display: none; }
   .marquee { overflow-x: auto; }
 }
+
+/* latar Art Deco (latar.js) */
+.deco-bg { position: absolute; left: 0; top: 0; width: 100%; pointer-events: none; z-index: 0; }
+#services, #featured, #creative, #how, #contact { position: relative; }
+#services > :not(.deco-bg), #featured > :not(.deco-bg), #creative > :not(.deco-bg), #how > :not(.deco-bg), #contact > :not(.deco-bg) { position: relative; z-index: 1; }
+.hero-stage > .deco-bg { z-index: -1; }

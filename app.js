@@ -228,29 +228,15 @@
       }).join('') + '</p></dd></div>';
   }).join('');
 
-  /* angka statistik dihitung dari daftar kartu */
-  var count = function (kind) { return meta.filter(function (m) { return !kind || m.kind === kind; }).length; };
-  all('[data-stat]').forEach(function (el) {
-    el.dataset.count = el.textContent = count(el.dataset.stat);
-  });
-
-  /* muncul saat digulir, angka menghitung naik, garis progres, sorot kursor */
+  /* muncul saat digulir, garis progres, sorot kursor */
   var seen = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) {
       if (!en.isIntersecting) return;
       seen.unobserve(en.target);
       en.target.classList.add('in');
-      var end = Number(en.target.dataset.count);
-      if (!end || calm) return;
-      var t0 = performance.now();
-      (function tick(t) {
-        var p = Math.min(1, (t - t0) / 900);
-        en.target.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
-        if (p < 1) requestAnimationFrame(tick);
-      })(t0);
     });
   }, { threshold: .15 });
-  all('.reveal, [data-count], .rule').forEach(function (el) { seen.observe(el); });
+  all('.reveal, .rule').forEach(function (el) { seen.observe(el); });
 
   var bar = document.querySelector('.progress');
   function onScroll() {
