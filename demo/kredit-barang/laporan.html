@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Demo aplikasi kredit barang koperasi dengan data karangan.">
+<title>Laporan UKB, Koperasi Demo</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style id="samar-instansi">.brand-name,.brand-label,.brand-head .brand-text,.auth-brand-head .b-name,.member-header .parent,.member-header .unit,.member-header .name-unit{filter:blur(5px);user-select:none}</style>
+</head>
+<body data-page="laporan">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 12L12 3l9 9"/><path d="M5 10v10h14V10"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></symbol>
+    <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M11 3 8 9l4 12 4-12-3-6"/><path d="M2 9h20"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M16 8H8"/><path d="M16 12H8"/><path d="M13 16H8"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="m2 7 1-4h18l1 4"/><path d="M3 7v13a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V7"/><path d="M3 7c0 1.66 1.34 3 3 3s3-1.34 3-3"/><path d="M9 7c0 1.66 1.34 3 3 3s3-1.34 3-3"/><path d="M15 7c0 1.66 1.34 3 3 3s3-1.34 3-3"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-4 7 4"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/></symbol>
+    <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><polyline points="6 15 12 9 18 15"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></symbol>
+    <symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="M16.71 13.88l.7.71-2.82 2.82"/></symbol>
+    <symbol id="i-pie" viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+    <symbol id="i-credit" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="12" r="2"/><line x1="14" y1="10" x2="20" y2="10"/><line x1="14" y1="14" x2="20" y2="14"/></symbol>
+    <symbol id="i-cycle" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/><path d="M20.49 15a9 9 0 0 1-14.85 3.36L1 14"/></symbol>
+    <symbol id="i-percent" viewBox="0 0 24 24"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+    <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="i-bar" viewBox="0 0 24 24"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z"/><path d="M19 14l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z"/><path d="M5 17l.6 1.5 1.5.6-1.5.6L5 21.2l-.6-1.5-1.5-.6 1.5-.6z"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3 11l18-8v18l-18-8"/><path d="M11 18l-2 4h-2l-2-4"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M20.5 3.5A11.7 11.7 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6A11.9 11.9 0 0 0 12 24c6.6 0 12-5.4 12-12 0-3.2-1.3-6.2-3.5-8.5z" fill="currentColor" stroke="none"/><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3 2.1 3.2 5.1 4.5c.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4 0-.2-.3-.2-.5-.3z" fill="white" stroke="none"/></symbol>
+    <symbol id="i-clock-history" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/><polyline points="3 12 5 10 7 12"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  </defs>
+</svg>
+
+
+<div class="app">
+
+  <!-- ============================ SIDEBAR ============================ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <div class="brand-name">
+        <span class="top">Koperasi Kredit Barang</span>
+        <span class="sub">Koperasi Demo</span>
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Operasional</div>
+      <a href="dashboard.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Dashboard</a>
+      <a href="anggota.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Daftar anggota</a>
+      <a href="kredit-barang.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-credit"/></svg>Kontrak kredit<span class="badge">47</span></a>
+      <a href="cicilan.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-cycle"/></svg>Cicilan</a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Operasional</div>
+      <a href="kredit-approval.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Approval<span class="badge">3</span></a>
+      <a href="tunggakan.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>Tunggakan<span class="badge">8</span></a>
+      <a href="broadcast-wa.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-megaphone"/></svg>Broadcast WA<span class="badge" style="background:var(--color-wa); color:var(--color-cotton);">23</span></a>
+      <a href="restruktur.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-cycle"/></svg>Restruktur<span class="badge">2</span></a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Pelaporan</div>
+      <a href="tarif.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>Tarif resmi</a>
+      <a href="laporan.html" class="nav-item active"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg>Laporan UKB</a>
+      <a href="audit.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Audit log</a>
+    </div>
+
+    <div class="sidebar-foot">
+      <div class="avatar-dot">HK</div>
+      <div>
+        <div class="who">Hartati K.</div>
+        <div class="role">Manajer, UKB</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============================ MAIN ============================ -->
+  <div class="main">
+
+    <header class="topbar">
+      <div class="crumb">
+        <span class="live-dot"></span>
+        UKB <span class="txt-mute">›</span> <strong>Laporan</strong>
+      </div>
+      <input class="search" placeholder="Cari anggota, kontrak, atau item...">
+      <div class="topbar-right">
+        <span class="chip">Bulan ini <svg class="ic ic-sm" aria-hidden="true"><use href="#i-down"/></svg></span>
+        <button class="icon-btn"><svg class="ic" style="stroke:var(--ink-soft);" aria-hidden="true"><use href="#i-bell"/></svg><span class="alert-dot"></span></button>
+        <div class="avatar-dot" style="width:34px; height:34px;">HK</div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <div class="page-head">
+        <div class="page-title">
+          <h1>Laporan unit kredit barang</h1>
+          <p class="meta">periode Mei 2026 (kumulatif), update 10.05.2026 14:18 WIB, 47 kontrak aktif</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-primary"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Export</button>
+          <button class="btn"><svg class="ic" aria-hidden="true"><use href="#i-clipboard"/></svg>Print</button>
+        </div>
+      </div>
+
+      <!-- ============================ TABS ============================ -->
+      <div class="ukb-tabs" style="display:flex; gap:0; border-bottom:2px solid var(--line); margin-bottom:18px;">
+        <button class="ukb-tab active" data-tab="unit" onclick="ukbTab('unit')" style="background:none; border:none; padding:12px 22px; font-family:inherit; font-size:13.5px; font-weight:600; color:var(--ink); cursor:pointer; position:relative; display:flex; align-items:center; gap:8px;">
+          <svg class="ic" style="stroke:currentColor;" aria-hidden="true"><use href="#i-trend"/></svg>
+          Laporan unit
+          <span class="ukb-tab-underline" style="position:absolute; left:0; right:0; bottom:-2px; height:3px; background:var(--primary); border-radius:2px 2px 0 0;"></span>
+        </button>
+        <button class="ukb-tab" data-tab="keuangan" onclick="ukbTab('keuangan')" style="background:none; border:none; padding:12px 22px; font-family:inherit; font-size:13.5px; font-weight:600; color:var(--ink-mute); cursor:pointer; position:relative; display:flex; align-items:center; gap:8px;">
+          <svg class="ic" style="stroke:currentColor;" aria-hidden="true"><use href="#i-bank"/></svg>
+          Laporan keuangan
+        </button>
+        <div style="margin-left:auto; align-self:center; font-size:11px; color:var(--ink-mute); font-family:var(--font-mono);">
+          <span class="ukb-tab-label">operasional, 47 kontrak aktif</span>
+        </div>
+      </div>
+
+      <!-- ============================ TAB 1: LAPORAN UNIT ============================ -->
+      <div id="tab-unit" class="ukb-tab-panel">
+
+      <!-- Periode picker -->
+      <div style="margin-bottom:18px;">
+        <div class="seg">
+          <button>Hari ini</button>
+          <button>Minggu ini</button>
+          <button class="active">Bulan ini</button>
+          <button>Q2 2026</button>
+          <button>YTD</button>
+        </div>
+      </div>
+
+      <!-- HERO KPI 4 -->
+      <div class="hero-grid">
+        <div class="kpi">
+          <div class="kpi-glow"></div>
+          <div class="kpi-row">
+            <div>
+              <div class="lbl">Kontrak aktif</div>
+              <div class="val">47</div>
+              <div class="sub">12 kontrak baru di Mei</div>
+            </div>
+            <svg class="ic ic-lg" style="stroke:var(--primary); width:24px; height:24px;" aria-hidden="true"><use href="#i-credit"/></svg>
+          </div>
+        </div>
+        <div class="kpi kpi-danger">
+          <div class="kpi-glow"></div>
+          <div class="kpi-row">
+            <div>
+              <div class="lbl">NPL ratio</div>
+              <div class="val">5,2<small>%</small></div>
+              <div class="delta down"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-up"/></svg>1,4 pp, lewat batas 5%</div>
+            </div>
+            <svg class="kpi-spark" viewBox="0 0 64 28" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0,20 L8,18 L16,16 L24,13 L32,11 L40,9 L48,7 L56,5 L64,3" fill="none" stroke-width="1.8" style="stroke:var(--color-danger);"/>
+            </svg>
+          </div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-row">
+            <div>
+              <div class="lbl">Piutang total</div>
+              <div class="val">Rp 64,0<small> jt</small></div>
+              <div class="sub">tersebar di 47 kontrak</div>
+            </div>
+            <svg class="kpi-spark" viewBox="0 0 64 28" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="gOut" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-opacity="0.22" style="stop-color:var(--color-ink);"/><stop offset="100%" stop-opacity="0" style="stop-color:var(--color-ink);"/></linearGradient></defs>
+              <path d="M0,18 L8,16 L16,15 L24,13 L32,11 L40,9 L48,8 L56,6 L64,5 L64,28 L0,28 Z" fill="url(#gOut)"/>
+              <path d="M0,18 L8,16 L16,15 L24,13 L32,11 L40,9 L48,8 L56,6 L64,5" fill="none" stroke-width="1.5" style="stroke:var(--color-ink);"/>
+            </svg>
+          </div>
+        </div>
+        <div class="kpi kpi-success">
+          <div class="kpi-row">
+            <div>
+              <div class="lbl">Pencairan bulan ini</div>
+              <div class="val">Rp 8,4<small> jt</small></div>
+              <div class="sub">12 kontrak baru di Mei</div>
+            </div>
+            <svg class="ic ic-lg" style="stroke:var(--success); width:24px; height:24px;" aria-hidden="true"><use href="#i-up"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- SPLIT: NPL per kategori + tenor donut -->
+      <div class="split-grid">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>NPL ratio per kategori barang</h3>
+              <div class="desc">ambang batas internal 5%, 2 kategori di atas batas</div>
+            </div>
+            <span class="sev sev-high"><span class="sev-dot"></span>2 di atas ambang batas</span>
+          </div>
+          <div class="card-body">
+            <svg width="100%" height="260" viewBox="0 0 720 260" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Grafik">
+              <!-- gridlines -->
+              <g stroke-width="1" stroke-dasharray="3 3" style="stroke:var(--color-rule);">
+                <line x1="60" y1="30" x2="700" y2="30"/>
+                <line x1="60" y1="75" x2="700" y2="75"/>
+                <line x1="60" y1="120" x2="700" y2="120"/>
+                <line x1="60" y1="165" x2="700" y2="165"/>
+                <line x1="60" y1="210" x2="700" y2="210"/>
+              </g>
+              <g class="axis" font-size="10" style="fill:var(--color-muted-2);">
+                <text x="54" y="34" text-anchor="end">8%</text>
+                <text x="54" y="79" text-anchor="end">6%</text>
+                <text x="54" y="124" text-anchor="end">4%</text>
+                <text x="54" y="169" text-anchor="end">2%</text>
+                <text x="54" y="214" text-anchor="end">0%</text>
+              </g>
+
+              <!-- ambang batas 5% line at y = 210 - (5/8)*180 = 210 - 112.5 = 97.5 -->
+              <line x1="60" y1="97.5" x2="700" y2="97.5" stroke-width="1.5" stroke-dasharray="6,3" style="stroke:var(--color-danger);"/>
+              <text x="700" y="93" class="axis" font-size="10" font-weight="600" text-anchor="end" style="fill:var(--color-danger);">ambang batas 5%</text>
+
+              <!-- bars: 5 categories
+                   Motor 5,8% warn,  Elektronik 4,2% ok,  Furniture 6,1% danger,
+                   HP 3,5% ok,       Sepeda 2,8% ok
+                   bar height = (val/8)*180, baseline y = 210 -->
+              <!-- Motor: h = (5.8/8)*180 = 130.5, y = 79.5 -->
+              <g>
+                <rect x="100" y="79.5" width="80" height="130.5" rx="3" style="fill:var(--color-warn);"/>
+                <text x="140" y="73" class="axis" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--color-ink);">5,8%</text>
+                <text x="140" y="230" font-family="Fira Sans" font-size="11.5" font-weight="600" text-anchor="middle" style="fill:var(--color-ink-2);">Motor</text>
+                <text x="140" y="244" class="axis" font-size="9.5" text-anchor="middle" style="fill:var(--color-muted-2);">15 kontrak</text>
+              </g>
+              <!-- Elektronik: h = (4.2/8)*180 = 94.5, y = 115.5 -->
+              <g>
+                <rect x="220" y="115.5" width="80" height="94.5" rx="3" style="fill:var(--color-ok);"/>
+                <text x="260" y="109" class="axis" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--color-ink);">4,2%</text>
+                <text x="260" y="230" font-family="Fira Sans" font-size="11.5" font-weight="600" text-anchor="middle" style="fill:var(--color-ink-2);">Elektronik</text>
+                <text x="260" y="244" class="axis" font-size="9.5" text-anchor="middle" style="fill:var(--color-muted-2);">12 kontrak</text>
+              </g>
+              <!-- Furniture: h = (6.1/8)*180 = 137.25, y = 72.75 -->
+              <g>
+                <rect x="340" y="72.75" width="80" height="137.25" rx="3" style="fill:var(--color-danger);"/>
+                <text x="380" y="66" class="axis" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--color-danger);">6,1%</text>
+                <text x="380" y="230" font-family="Fira Sans" font-size="11.5" font-weight="600" text-anchor="middle" style="fill:var(--color-ink-2);">Furniture</text>
+                <text x="380" y="244" class="axis" font-size="9.5" text-anchor="middle" style="fill:var(--color-muted-2);">9 kontrak</text>
+              </g>
+              <!-- HP: h = (3.5/8)*180 = 78.75, y = 131.25 -->
+              <g>
+                <rect x="460" y="131.25" width="80" height="78.75" rx="3" style="fill:var(--color-ok);"/>
+                <text x="500" y="124" class="axis" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--color-ink);">3,5%</text>
+                <text x="500" y="230" font-family="Fira Sans" font-size="11.5" font-weight="600" text-anchor="middle" style="fill:var(--color-ink-2);">HP / gadget</text>
+                <text x="500" y="244" class="axis" font-size="9.5" text-anchor="middle" style="fill:var(--color-muted-2);">7 kontrak</text>
+              </g>
+              <!-- Sepeda: h = (2.8/8)*180 = 63, y = 147 -->
+              <g>
+                <rect x="580" y="147" width="80" height="63" rx="3" style="fill:var(--color-ok);"/>
+                <text x="620" y="140" class="axis" font-size="11" font-weight="700" text-anchor="middle" style="fill:var(--color-ink);">2,8%</text>
+                <text x="620" y="230" font-family="Fira Sans" font-size="11.5" font-weight="600" text-anchor="middle" style="fill:var(--color-ink-2);">Sepeda &amp; lain</text>
+                <text x="620" y="244" class="axis" font-size="9.5" text-anchor="middle" style="fill:var(--color-muted-2);">4 kontrak</text>
+              </g>
+            </svg>
+
+            <div class="chart-legend">
+              <span><span class="legend-dot" style="background:var(--color-ok);"></span>Sehat (&lt;5%)</span>
+              <span><span class="legend-dot" style="background:var(--color-warn);"></span>Warning (5-6%)</span>
+              <span><span class="legend-dot" style="background:var(--color-danger);"></span>Risiko (&gt;6%)</span>
+              <span style="margin-left:auto;"><span class="legend-dot" style="background:var(--color-danger); width:14px; height:2px; border-radius:0;"></span>Ambang batas 5%</span>
+            </div>
+
+            <div data-rk style="margin-top:14px; padding:10px 14px; background:var(--warning-50);  font-size:12px; color:var(--ink-soft); border-radius:6px;">
+              <strong style="color:var(--warning);">Catatan.</strong> Furniture (6,1%) dan Motor (5,8%) lewat ambang batas 5%. Hendra Setiawan dan Firman Ramadhan jadi penyumbang utama tunggakan kedua kategori.
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Tenor mix</h3>
+              <div class="desc">distribusi 47 kontrak aktif</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <svg width="100%" height="170" viewBox="0 0 100 100" role="img" aria-label="Grafik">
+              <!-- 3 bulan 18% -->
+              <circle cx="50" cy="50" r="38" fill="none" stroke-width="14"
+                stroke-dasharray="43 239" transform="rotate(-90 50 50)" style="stroke:var(--color-series-b);"/>
+              <!-- 6 bulan 42% -->
+              <circle cx="50" cy="50" r="38" fill="none" stroke-width="14"
+                stroke-dasharray="100 239" stroke-dashoffset="-43" transform="rotate(-90 50 50)" style="stroke:var(--color-accent-2);"/>
+              <!-- 12 bulan 40% -->
+              <circle cx="50" cy="50" r="38" fill="none" stroke-width="14"
+                stroke-dasharray="96 239" stroke-dashoffset="-143" transform="rotate(-90 50 50)" style="stroke:var(--color-ink);"/>
+              <text x="50" y="48" text-anchor="middle" font-size="16" font-weight="700" style="fill:var(--color-ink);font-family:Fira Code;">47</text>
+              <text x="50" y="60" text-anchor="middle" font-size="5" style="fill:var(--color-muted);">kontrak aktif</text>
+            </svg>
+            <div style="font-size:12px; display:grid; gap:8px; margin-top:8px;">
+              <div style="display:flex; justify-content:space-between;"><span><span class="legend-dot" style="background:var(--color-series-b);"></span>Tenor 3 bulan</span><strong class="mono">18%, 8</strong></div>
+              <div style="display:flex; justify-content:space-between;"><span><span class="legend-dot" style="background:var(--color-accent-2);"></span>Tenor 6 bulan</span><strong class="mono">42%, 20</strong></div>
+              <div style="display:flex; justify-content:space-between;"><span><span class="legend-dot" style="background:var(--color-ink);"></span>Tenor 12 bulan</span><strong class="mono">40%, 19</strong></div>
+            </div>
+
+            <div style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--line); font-size:11px; color:var(--ink-mute); font-family:var(--font-mono); display:flex; justify-content:space-between;">
+              <span>Tenor dominan</span><strong style="color:var(--ink);">6 bulan</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SPLIT: top plafon + top telat -->
+      <div class="split-grid even">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Top 5 anggota dengan plafon terpakai</h3>
+              <div class="desc">% plafon = piutang / plafon disetujui</div>
+            </div>
+            <span class="sev sev-info"><span class="sev-dot"></span>Mei 2026</span>
+          </div>
+          <table class="tbl tbl-tight">
+            <thead>
+              <tr>
+                <th>Anggota</th>
+                <th>No KP</th>
+                <th>Tingkat</th>
+                <th class="num">Piutang</th>
+                <th class="num">% plafon</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="owner-pill"><span class="av">NW</span><strong>Nina Wulandari</strong></span></td>
+                <td class="mono">KP-0789</td>
+                <td><span class="sev sev-success">T1</span></td>
+                <td class="num"><strong>Rp 5.640.000</strong></td>
+                <td class="num">94%</td>
+              </tr>
+              <tr>
+                <td><span class="owner-pill"><span class="av">RS</span><strong>Rini Suryani</strong></span></td>
+                <td class="mono">KP-0598</td>
+                <td><span class="sev sev-success">T1</span></td>
+                <td class="num"><strong>Rp 4.120.000</strong></td>
+                <td class="num">82%</td>
+              </tr>
+              <tr>
+                <td><span class="owner-pill"><span class="av">SW</span><strong>Sutopo Widodo</strong></span></td>
+                <td class="mono">KP-0945</td>
+                <td><span class="sev sev-medium">T2</span></td>
+                <td class="num"><strong>Rp 3.890.000</strong></td>
+                <td class="num">78%</td>
+              </tr>
+              <tr>
+                <td><span class="owner-pill"><span class="av">SR</span><strong>Siti Rahayu</strong></span></td>
+                <td class="mono">KP-0312</td>
+                <td><span class="sev sev-medium">T2</span></td>
+                <td class="num"><strong>Rp 3.450.000</strong></td>
+                <td class="num">69%</td>
+              </tr>
+              <tr>
+                <td><span class="owner-pill"><span class="av">HS</span><strong>Hendra Setiawan</strong></span></td>
+                <td class="mono">KP-1098</td>
+                <td><span class="sev sev-critical">T3</span></td>
+                <td class="num"><strong>Rp 3.010.000</strong></td>
+                <td class="num">100%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Top 5 telat terbesar</h3>
+              <div class="desc">paling lama telat, prioritas penagihan</div>
+            </div>
+            <span class="sev sev-critical"><span class="sev-dot"></span>Mei 2026</span>
+          </div>
+          <table class="tbl tbl-tight">
+            <thead>
+              <tr>
+                <th>Anggota</th>
+                <th>Kontrak</th>
+                <th class="num">Piutang</th>
+                <th class="num">Telat (hari)</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="owner-pill"><span class="av">HS</span><strong>Hendra Setiawan</strong></span></td>
+                <td class="mono">KRD-2025-0298</td>
+                <td class="num"><strong>Rp 3.010.000</strong></td>
+                <td class="num">110</td>
+                <td><span class="sev sev-critical"><span class="sev-dot"></span>Macet</span></td>
+              </tr>
+              <tr>
+                <td><span class="owner-pill"><span class="av">FR</span><strong>Firman Ramadhan</strong></span></td>
+                <td class="mono">KRD-2025-0892</td>
+                <td class="num"><strong>Rp 2.840.000</strong></td>
+                <td class="num">47</td>
+                <td><span class="sev sev-high"><span class="sev-dot"></span>Telat berat</span></td>
+              </tr>
+              <tr>
+                <td><span class="owner-pill"><span class="av">AP</span><strong>Agus Purnomo</strong></span></td>
+                <td class="mono">KRD-2025-0445</td>
+                <td class="num"><strong>Rp 1.890.000</strong></td>
+                <td class="num">95</td>
+                <td><span class="sev sev-critical"><span class="sev-dot"></span>Macet</span></td>
+              </tr>
+              <tr>
+                <td><span class="owner-pill"><span class="av">YS</span><strong>Yanto Suhendro</strong></span></td>
+                <td class="mono">KRD-2025-0731</td>
+                <td class="num"><strong>Rp 1.890.000</strong></td>
+                <td class="num">68</td>
+                <td><span class="sev sev-high"><span class="sev-dot"></span>Telat berat</span></td>
+              </tr>
+              <tr>
+                <td><span class="owner-pill"><span class="av">SW</span><strong>Sutopo Widodo</strong></span></td>
+                <td class="mono">KRD-2026-0156</td>
+                <td class="num"><strong>Rp 1.450.000</strong></td>
+                <td class="num">18</td>
+                <td><span class="sev sev-medium"><span class="sev-dot"></span>Telat ringan</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      </div><!-- end tab-unit -->
+
+      <!-- ============================ TAB 2: LAPORAN KEUANGAN ============================ -->
+      <div id="tab-keuangan" class="ukb-tab-panel" style="display:none;">
+
+      <!-- Periode picker -->
+      <div style="margin-bottom:18px;">
+        <div class="seg">
+          <button>Bulan</button>
+          <button>Q2 2026</button>
+          <button class="active">YTD Jan-Mei</button>
+          <button>Tahunan</button>
+        </div>
+      </div>
+
+      <!-- HERO KPI 4 -->
+      <div class="hero-grid">
+        <div class="kpi">
+          <div class="kpi-glow"></div>
+          <div class="kpi-row">
+            <div>
+              <div class="lbl">Total pendapatan</div>
+              <div class="val">Rp 22,5<small> jt</small></div>
+              <div class="delta up"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-up"/></svg>Jan-Mei 2026</div>
+            </div>
+            <svg class="kpi-spark" viewBox="0 0 64 28" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0,22 L8,20 L16,18 L24,16 L32,14 L40,12 L48,10 L56,8 L64,6" fill="none" stroke-width="1.5" style="stroke:var(--color-ink);"/>
+            </svg>
+          </div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-row">
+            <div>
+              <div class="lbl">Total beban</div>
+              <div class="val">Rp 13,0<small> jt</small></div>
+              <div class="sub">opex + cadangan kerugian</div>
+            </div>
+            <svg class="ic ic-lg" style="stroke:var(--warning); width:24px; height:24px;" aria-hidden="true"><use href="#i-wallet"/></svg>
+          </div>
+        </div>
+        <div class="kpi kpi-success">
+          <div class="kpi-glow"></div>
+          <div class="kpi-row">
+            <div>
+              <div class="lbl">Laba operasional</div>
+              <div class="val">Rp 9,5<small> jt</small></div>
+              <div class="delta up"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-up"/></svg>margin 42,2%</div>
+            </div>
+            <svg class="kpi-spark" viewBox="0 0 64 28" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="gPukb" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-opacity="0.28" style="stop-color:var(--color-ok);"/><stop offset="100%" stop-opacity="0" style="stop-color:var(--color-ok);"/></linearGradient></defs>
+              <path d="M0,22 L8,20 L16,18 L24,15 L32,13 L40,10 L48,8 L56,5 L64,3 L64,28 L0,28 Z" fill="url(#gPukb)"/>
+              <path d="M0,22 L8,20 L16,18 L24,15 L32,13 L40,10 L48,8 L56,5 L64,3" fill="none" stroke-width="1.8" style="stroke:var(--color-ok);"/>
+            </svg>
+          </div>
+        </div>
+        <div class="kpi kpi-accent">
+          <div class="kpi-glow"></div>
+          <div class="kpi-row">
+            <div>
+              <div class="lbl">SHU YTD UKB</div>
+              <div class="val">Rp 8,5<small> jt</small></div>
+              <div class="sub">≈ 4% kontribusi konsolidasi</div>
+            </div>
+            <svg class="ic ic-lg" style="stroke:var(--accent); width:24px; height:24px;" aria-hidden="true"><use href="#i-percent"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- CATATAN PERIODE -->
+      <div class="card" style="margin: 18px 0; padding:14px 18px; background:var(--success-50); border-color:color-mix(in oklab, var(--color-ok) 25%, transparent); display:flex; gap:14px; align-items:center;">
+        <svg class="ic ic-lg" style="stroke:var(--success); width:22px; height:22px; flex-shrink:0;" aria-hidden="true"><use href="#i-trend"/></svg>
+        <div style="font-size:12.5px; color:var(--ink-soft); line-height:1.55;">
+          <strong style="color:var(--ink);">Highlight YTD UKB (Jan-Mei 2026).</strong> Unit kredit barang mencetak pendapatan jasa <strong>Rp 22,5 jt</strong> dari 47 kontrak aktif dengan margin operasional <strong style="color:var(--success);">42,2%</strong>. Beban dominan: penyisihan kerugian piutang Rp 4,5 jt (akibat NPL 5,2%) &amp; gaji petugas penagih Rp 6 jt. Laba bersih estimasi <strong style="color:var(--success);">Rp 8,5 jt</strong>, porsi terkecil dari 3 unit usaha karena skala piutang (Rp 64 jt) jauh lebih kecil dari USIPA (Rp 8,4 M).
+        </div>
+      </div>
+
+      <!-- ============================ LABA RUGI ============================ -->
+      <div class="tbl-wrap" style="margin-bottom:18px;">
+        <div class="card-head" style="border-bottom:1px solid var(--line);">
+          <div>
+            <h3>Laporan Laba-Rugi, UKB</h3>
+            <div class="desc">basis akrual, YTD Jan-Mei 2026 (5 bulan) vs YTD Jan-Mei 2025 (5 bulan), standar SAK ETAP</div>
+          </div>
+          <span class="sev sev-success"><span class="sev-dot"></span>Laba bersih +21%</span>
+        </div>
+        <table class="tbl tbl-tight">
+          <thead>
+            <tr>
+              <th>Keterangan</th>
+              <th class="num">YTD 2026 <span style="color:var(--ink-faint); font-weight:500;">(5 bulan)</span></th>
+              <th class="num">YTD 2025 <span style="color:var(--ink-faint); font-weight:500;">(5 bulan)</span></th>
+              <th class="num">Δ Rupiah</th>
+              <th class="num">Δ %</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background:var(--primary-50);">
+              <td colspan="5" style="font-weight:700; color:var(--primary); padding-top:10px; padding-bottom:8px; font-family:var(--font-mono); font-size:11px;  ">A, Pendapatan operasional</td>
+            </tr>
+            <tr>
+              <td style="padding-left:24px;">Pendapatan jasa kredit barang (margin akad)</td>
+              <td class="num">18.000.000</td><td class="num">14.800.000</td>
+              <td class="num txt-success">+3.200.000</td><td class="num txt-success">+21,6%</td>
+            </tr>
+            <tr>
+              <td style="padding-left:24px;">Pendapatan denda keterlambatan</td>
+              <td class="num">3.000.000</td><td class="num">2.400.000</td>
+              <td class="num txt-success">+600.000</td><td class="num txt-success">+25,0%</td>
+            </tr>
+            <tr>
+              <td style="padding-left:24px;">Biaya akad &amp; admin</td>
+              <td class="num">1.500.000</td><td class="num">1.200.000</td>
+              <td class="num txt-success">+300.000</td><td class="num txt-success">+25,0%</td>
+            </tr>
+            <tr style="background:var(--bg); font-weight:700;">
+              <td>Total pendapatan</td>
+              <td class="num"><strong>22.500.000</strong></td>
+              <td class="num"><strong>18.400.000</strong></td>
+              <td class="num txt-success"><strong>+4.100.000</strong></td>
+              <td class="num txt-success"><strong>+22,3%</strong></td>
+            </tr>
+
+            <tr style="background:var(--accent-50);">
+              <td colspan="5" style="font-weight:700; color:var(--color-warn-ink); padding-top:12px; padding-bottom:8px; font-family:var(--font-mono); font-size:11px;  ">B, Beban operasional</td>
+            </tr>
+            <tr>
+              <td style="padding-left:24px;">Gaji petugas penagih (alokasi 1 orang)</td>
+              <td class="num">6.000.000</td><td class="num">5.500.000</td>
+              <td class="num txt-danger">+500.000</td><td class="num txt-danger">+9,1%</td>
+            </tr>
+            <tr>
+              <td style="padding-left:24px;">Transport &amp; BBM kunjungan anggota</td>
+              <td class="num">1.800.000</td><td class="num">1.600.000</td>
+              <td class="num txt-danger">+200.000</td><td class="num txt-danger">+12,5%</td>
+            </tr>
+            <tr>
+              <td style="padding-left:24px;">Supplies, ATK &amp; biaya akad</td>
+              <td class="num">700.000</td><td class="num">650.000</td>
+              <td class="num txt-danger">+50.000</td><td class="num">+7,7%</td>
+            </tr>
+            <tr style="background:var(--bg); font-weight:600;">
+              <td>Subtotal beban langsung</td>
+              <td class="num">8.500.000</td><td class="num">7.750.000</td>
+              <td class="num">+750.000</td><td class="num">+9,7%</td>
+            </tr>
+            <tr>
+              <td style="padding-left:24px;">Penyisihan kerugian piutang (NPL 5,2%)</td>
+              <td class="num">4.500.000</td><td class="num">3.800.000</td>
+              <td class="num txt-danger">+700.000</td><td class="num txt-danger">+18,4%</td>
+            </tr>
+            <tr style="background:var(--bg); font-weight:700;">
+              <td>Total beban</td>
+              <td class="num"><strong>13.000.000</strong></td>
+              <td class="num"><strong>11.550.000</strong></td>
+              <td class="num txt-danger"><strong>+1.450.000</strong></td>
+              <td class="num txt-danger"><strong>+12,6%</strong></td>
+            </tr>
+
+            <tr style="background:var(--success-50); border-top:2px solid var(--success);">
+              <td style="font-weight:800; color:var(--success); padding-top:12px;">LABA OPERASIONAL (A − B)</td>
+              <td class="num"><strong style="color:var(--success); font-size:14px;">9.500.000</strong></td>
+              <td class="num"><strong style="font-size:13px;">6.850.000</strong></td>
+              <td class="num txt-success"><strong>+2.650.000</strong></td>
+              <td class="num txt-success"><strong>+38,7%</strong></td>
+            </tr>
+            <tr>
+              <td style="padding-left:24px; color:var(--ink-mute);">Margin operasional (%)</td>
+              <td class="num"><span class="mono txt-success" style="font-weight:700;">42,2%</span></td>
+              <td class="num"><span class="mono" style="font-weight:600;">37,2%</span></td>
+              <td class="num"></td>
+              <td class="num txt-success">+5,0 pp</td>
+            </tr>
+
+            <tr style="background:var(--primary-50);">
+              <td colspan="5" style="font-weight:700; color:var(--primary); padding-top:12px; padding-bottom:8px; font-family:var(--font-mono); font-size:11px;  ">C, Pendapatan / beban di luar usaha</td>
+            </tr>
+            <tr>
+              <td style="padding-left:24px;">Diskon supplier saat akad pengadaan</td>
+              <td class="num">200.000</td><td class="num">150.000</td>
+              <td class="num txt-success">+50.000</td><td class="num txt-success">+33,3%</td>
+            </tr>
+            <tr>
+              <td style="padding-left:24px;">Estimasi pajak penghasilan</td>
+              <td class="num txt-danger">(1.200.000)</td><td class="num txt-danger">(870.000)</td>
+              <td class="num txt-danger">−330.000</td><td class="num txt-danger">+37,9%</td>
+            </tr>
+
+            <tr style="background:var(--success-50); border-top:2px solid var(--success);">
+              <td style="font-weight:800; color:var(--ink); padding-top:14px; padding-bottom:14px; font-size:13.5px;">LABA BERSIH PERIODE</td>
+              <td class="num"><strong style="color:var(--success); font-size:16px;">Rp 8.500.000</strong></td>
+              <td class="num"><strong style="font-size:14px;">Rp 6.130.000</strong></td>
+              <td class="num txt-success"><strong>+2.370.000</strong></td>
+              <td class="num txt-success"><strong>+38,7%</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ============================ NERACA + ARUS KAS SPLIT ============================ -->
+      <div class="split-grid even" style="margin-bottom:18px;">
+
+        <!-- NERACA RINGKAS -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Neraca ringkas, UKB</h3>
+              <div class="desc">posisi keuangan per 10.05.2026, aktiva = liabilitas + ekuitas</div>
+            </div>
+            <span class="sev sev-success"><span class="sev-dot"></span>balanced ✓</span>
+          </div>
+          <div class="card-body" style="padding:0;">
+            <div style="display:grid; grid-template-columns:1fr 1fr; align-items:stretch;">
+
+              <!-- AKTIVA -->
+              <div style="padding:18px 22px; border-right:1px solid var(--line);">
+                <div style="display:flex; justify-content:space-between; align-items:baseline; padding-bottom:8px; margin-bottom:12px; border-bottom:2px solid var(--primary);">
+                  <span style="font-size:11px; font-weight:800; color:var(--primary); font-family:var(--font-mono);  ">AKTIVA</span>
+                  <span style="font-size:9.5px; font-weight:600; color:var(--ink-faint); font-family:var(--font-mono); ">kekayaan UKB</span>
+                </div>
+
+                <table style="width:100%; border-collapse:collapse;">
+                  <tbody>
+                    <tr><td colspan="2" style="padding:0 0 4px; font-size:10px; font-weight:700; color:var(--ink-mute); font-family:var(--font-mono);  ">Aktiva lancar</td></tr>
+                    <tr style="font-size:12.5px;"><td style="padding:5px 0; color:var(--ink-soft);">Kas operasional UKB</td><td class="mono" style="padding:5px 0; text-align:right; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap;">16.000.000</td></tr>
+                    <tr style="font-size:12.5px;"><td style="padding:5px 0; color:var(--ink-soft);">Piutang kredit barang (47 kontrak)</td><td class="mono" style="padding:5px 0; text-align:right; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap;">64.000.000</td></tr>
+                    <tr style="font-size:12.5px;"><td style="padding:5px 0 5px 12px; color:var(--ink-mute);">(−) Cadangan kerugian piutang</td><td class="mono" style="padding:5px 0; text-align:right; color:var(--ink-mute); font-variant-numeric:tabular-nums; white-space:nowrap;">(4.500.000)</td></tr>
+                    <tr style="font-size:11.5px;"><td style="padding:6px 0 2px 12px; color:var(--ink-mute); font-style:italic; border-top:1px dashed var(--line);">Piutang netto</td><td class="mono" style="padding:6px 0 2px; text-align:right; font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; border-top:1px dashed var(--line);">59.500.000</td></tr>
+
+                    <tr><td colspan="2" style="height:12px;"></td></tr>
+                    <tr><td colspan="2" style="padding:0 0 4px; font-size:10px; font-weight:700; color:var(--ink-mute); font-family:var(--font-mono);  ">Aktiva tetap</td></tr>
+                    <tr style="font-size:12px; color:var(--ink-faint);"><td colspan="2" style="padding:6px 0; text-align:center; font-style:italic; background:var(--bg); border-radius:6px;">,  tidak ada, UKB pakai aset koperasi induk , </td></tr>
+                  </tbody>
+                </table>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; padding-top:11px; border-top:2px solid var(--primary); font-size:13.5px; font-weight:800;">
+                  <span>Total aktiva</span>
+                  <span class="mono" style="color:var(--primary); font-variant-numeric:tabular-nums;">Rp 75.500.000</span>
+                </div>
+              </div>
+
+              <!-- LIABILITAS + EKUITAS -->
+              <div style="padding:18px 22px;">
+                <div style="display:flex; justify-content:space-between; align-items:baseline; padding-bottom:8px; margin-bottom:12px; border-bottom:2px solid var(--accent);">
+                  <span style="font-size:11px; font-weight:800; color:var(--accent); font-family:var(--font-mono);  ">LIABILITAS &amp; EKUITAS</span>
+                  <span style="font-size:9.5px; font-weight:600; color:var(--ink-faint); font-family:var(--font-mono); ">sumber dana</span>
+                </div>
+
+                <table style="width:100%; border-collapse:collapse;">
+                  <tbody>
+                    <tr><td colspan="2" style="padding:0 0 4px; font-size:10px; font-weight:700; color:var(--ink-mute); font-family:var(--font-mono);  ">Liabilitas</td></tr>
+                    <tr style="font-size:12.5px;"><td style="padding:5px 0; color:var(--ink-soft);">Hutang modal kerja ke koperasi induk</td><td class="mono" style="padding:5px 0; text-align:right; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap;">53.800.000</td></tr>
+                    <tr style="font-size:12.5px;"><td style="padding:5px 0; color:var(--ink-soft);">Hutang operasional (supplies, BBM)</td><td class="mono" style="padding:5px 0; text-align:right; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap;">1.500.000</td></tr>
+                    <tr style="font-size:11.5px;"><td style="padding:6px 0 2px; color:var(--ink-mute); font-style:italic; border-top:1px dashed var(--line);">Sub-total liabilitas</td><td class="mono" style="padding:6px 0 2px; text-align:right; font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; border-top:1px dashed var(--line);">55.300.000</td></tr>
+
+                    <tr><td colspan="2" style="height:12px;"></td></tr>
+                    <tr><td colspan="2" style="padding:0 0 4px; font-size:10px; font-weight:700; color:var(--ink-mute); font-family:var(--font-mono);  ">Ekuitas (modal sendiri)</td></tr>
+                    <tr style="font-size:12.5px;"><td style="padding:5px 0; color:var(--ink-soft);">Modal awal dari koperasi induk</td><td class="mono" style="padding:5px 0; text-align:right; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap;">10.000.000</td></tr>
+                    <tr style="font-size:12.5px;"><td style="padding:5px 0; color:var(--ink-soft);">Cadangan UKB (akumulasi)</td><td class="mono" style="padding:5px 0; text-align:right; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap;">1.700.000</td></tr>
+                    <tr style="font-size:12.5px;"><td style="padding:5px 0; color:var(--ink-soft);">SHU belum dibagi (YTD)</td><td class="mono txt-success" style="padding:5px 0; text-align:right; font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap;">8.500.000</td></tr>
+                    <tr style="font-size:11.5px;"><td style="padding:6px 0 2px; color:var(--ink-mute); font-style:italic; border-top:1px dashed var(--line);">Sub-total ekuitas</td><td class="mono" style="padding:6px 0 2px; text-align:right; font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; border-top:1px dashed var(--line);">20.200.000</td></tr>
+                  </tbody>
+                </table>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px; padding-top:11px; border-top:2px solid var(--accent); font-size:13.5px; font-weight:800;">
+                  <span>Total liabilitas + ekuitas</span>
+                  <span class="mono" style="color:var(--accent); font-variant-numeric:tabular-nums;">Rp 75.500.000</span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Balance check banner -->
+            <div style="border-top:1px solid var(--line); padding:10px 22px; background:var(--success-50); display:flex; justify-content:space-between; align-items:center; font-size:11.5px;">
+              <span style="color:var(--success); font-weight:700; font-family:var(--font-mono);  display:flex; align-items:center; gap:6px;">
+                <svg class="ic ic-sm" style="stroke:var(--success);" aria-hidden="true"><use href="#i-check"/></svg>
+                aktiva = liabilitas + ekuitas → Rp 75.500.000 = Rp 75.500.000
+              </span>
+              <span style="color:var(--ink-mute); font-family:var(--font-mono);">selisih: 0</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ARUS KAS RINGKAS -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Arus kas, YTD Jan-Mei 2026</h3>
+              <div class="desc">masuk vs keluar, saldo akhir kas operasional</div>
+            </div>
+            <span class="sev sev-success"><span class="sev-dot"></span>Net +Rp 8 jt</span>
+          </div>
+          <div class="card-body">
+
+            <div style="display:flex; flex-direction:column; gap:8px; font-size:12.5px;">
+
+              <div style="padding:10px 12px; background:var(--success-50); border-radius:8px; ">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span><strong>Saldo kas awal</strong> (per 01.01.2026)</span>
+                  <span class="mono" style="font-weight:700;">Rp 8.000.000</span>
+                </div>
+              </div>
+
+              <div style="margin-top:6px; font-family:var(--font-mono); font-size:10.5px; color:var(--ink-mute);  ">Arus kas masuk</div>
+              <div style="display:flex; justify-content:space-between; padding:3px 8px; font-size:12px;"><span>+ Pelunasan cicilan anggota</span><span class="mono txt-success" style="font-weight:600;">+Rp 78 jt</span></div>
+              <div style="display:flex; justify-content:space-between; padding:3px 8px; font-size:12px;"><span>+ Pendapatan denda + biaya akad</span><span class="mono txt-success" style="font-weight:600;">+Rp 4,5 jt</span></div>
+              <div style="display:flex; justify-content:space-between; padding:3px 8px; font-size:12px;"><span>+ Diskon supplier saat akad</span><span class="mono txt-success" style="font-weight:600;">+Rp 0,2 jt</span></div>
+
+              <div style="margin-top:6px; font-family:var(--font-mono); font-size:10.5px; color:var(--ink-mute);  ">Arus kas keluar</div>
+              <div style="display:flex; justify-content:space-between; padding:3px 8px; font-size:12px;"><span>− Pencairan kontrak baru (akad)</span><span class="mono txt-danger" style="font-weight:600;">−Rp 65 jt</span></div>
+              <div style="display:flex; justify-content:space-between; padding:3px 8px; font-size:12px;"><span>− Gaji petugas penagih</span><span class="mono txt-danger" style="font-weight:600;">−Rp 6 jt</span></div>
+              <div style="display:flex; justify-content:space-between; padding:3px 8px; font-size:12px;"><span>− Transport, BBM, ATK</span><span class="mono txt-danger" style="font-weight:600;">−Rp 2,5 jt</span></div>
+              <div style="display:flex; justify-content:space-between; padding:3px 8px; font-size:12px;"><span>− Estimasi pajak penghasilan</span><span class="mono txt-danger" style="font-weight:600;">−Rp 1,2 jt</span></div>
+
+              <div style="padding:10px 12px; background:var(--success-50); border-radius:8px;  margin-top:6px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span><strong>Saldo kas akhir</strong> (per 10.05.2026)</span>
+                  <span class="mono" style="font-weight:800; color:var(--success); font-size:14px;">Rp 16.000.000</span>
+                </div>
+                <div style="font-size:10.5px; color:var(--ink-mute); margin-top:4px; font-family:var(--font-mono);">arus kas bersih periode ini: <strong style="color:var(--success);">+Rp 8 jt</strong></div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================ KONTRIBUSI SHU + RASIO ============================ -->
+      <div class="split-grid even" style="margin-bottom:18px;">
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Kontribusi UKB ke SHU koperasi</h3>
+              <div class="desc">proyeksi pembagian SHU akhir tahun 2026, konsolidasi 3 unit usaha</div>
+            </div>
+            <span class="chip">Proyeksi RAT 2027</span>
+          </div>
+          <div class="card-body">
+
+            <div style="margin-bottom:14px; padding:12px 14px; background:var(--bg); border-radius:10px;">
+              <div class="lbl">Estimasi SHU YTD UKB (Jan-Mei 2026)</div>
+              <div class="mono" style="font-size:24px; font-weight:800; color:var(--success); margin-top:4px; letter-spacing:-0.02em;">Rp 8,5 jt</div>
+              <div style="font-size:11px; color:var(--ink-mute); font-family:var(--font-mono); margin-top:4px;">akumulasi laba bersih, 5 bulan, proyeksi setahun: Rp 20 jt</div>
+            </div>
+
+            <div style="font-size:11px; color:var(--ink-mute); font-family:var(--font-mono);   margin-bottom:8px;">Kontribusi unit ke SHU konsolidasi</div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;"><span><strong>Toko</strong>, Minimarket</span><span class="mono" style="font-weight:700;">Rp 125,0 jt, 49%</span></div>
+                <div style="height:8px; background:var(--bg); border-radius:99px; overflow:hidden;"><div style="height:100%; width:49%; background:var(--success); border-radius:99px;"></div></div>
+              </div>
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;"><span><strong>USIPA</strong>, Simpan-pinjam</span><span class="mono" style="font-weight:700;">Rp 120,8 jt, 47%</span></div>
+                <div style="height:8px; background:var(--bg); border-radius:99px; overflow:hidden;"><div style="height:100%; width:47%; background:var(--primary); border-radius:99px;"></div></div>
+              </div>
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;"><span><strong>UKB</strong>, Kredit barang (kita)</span><span class="mono" style="font-weight:700; color:var(--accent);">Rp 8,5 jt, 4%</span></div>
+                <div style="height:8px; background:var(--bg); border-radius:99px; overflow:hidden;"><div style="height:100%; width:4%; background:var(--accent); border-radius:99px;"></div></div>
+              </div>
+            </div>
+
+            <div style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--line); font-size:12px; color:var(--ink-soft); line-height:1.55;">
+              UKB kontribusi <strong style="color:var(--ink);">4% saja</strong> karena skala piutang masih kecil (Rp 64 jt vs USIPA Rp 8,4 M). Margin operasional UKB justru tertinggi (42,2%), kalau plafon dinaikkan, kontribusi SHU bisa scale up signifikan.
+            </div>
+
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Rasio keuangan kunci</h3>
+              <div class="desc">indikator kesehatan unit kredit barang</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <table class="tbl tbl-tight" style="margin:-12px -2px 0;">
+              <thead>
+                <tr>
+                  <th style="padding-left:14px;">Rasio</th>
+                  <th class="num">UKB</th>
+                  <th class="num">Patokan</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding-left:14px;"><strong>Margin operasional</strong><br><span style="font-size:10.5px; color:var(--ink-mute); font-family:var(--font-mono);">laba ops / pendapatan</span></td>
+                  <td class="num"><span class="mono txt-success" style="font-weight:700;">42,2%</span></td>
+                  <td class="num"><span class="mono txt-mute">25-35%</span></td>
+                  <td><span class="sev sev-success"><span class="sev-dot"></span>Di atas patokan</span></td>
+                </tr>
+                <tr>
+                  <td style="padding-left:14px;"><strong>NPL</strong> (piutang macet)<br><span style="font-size:10.5px; color:var(--ink-mute); font-family:var(--font-mono);">macet / piutang</span></td>
+                  <td class="num"><span class="mono txt-danger" style="font-weight:700;">5,2%</span></td>
+                  <td class="num"><span class="mono txt-mute">&lt;5%</span></td>
+                  <td><span class="sev sev-high"><span class="sev-dot"></span>Lewat batas</span></td>
+                </tr>
+                <tr>
+                  <td style="padding-left:14px;"><strong>ROA</strong> (Return on Asset)<br><span style="font-size:10.5px; color:var(--ink-mute); font-family:var(--font-mono);">laba bersih / aktiva</span></td>
+                  <td class="num"><span class="mono txt-success" style="font-weight:700;">11,3%</span></td>
+                  <td class="num"><span class="mono txt-mute">5-10%</span></td>
+                  <td><span class="sev sev-success"><span class="sev-dot"></span>Sangat sehat</span></td>
+                </tr>
+                <tr>
+                  <td style="padding-left:14px;"><strong>Cadangan / NPL</strong> (coverage)<br><span style="font-size:10.5px; color:var(--ink-mute); font-family:var(--font-mono);">cadangan / piutang macet</span></td>
+                  <td class="num"><span class="mono txt-success" style="font-weight:700;">136%</span></td>
+                  <td class="num"><span class="mono txt-mute">&gt;100%</span></td>
+                  <td><span class="sev sev-success"><span class="sev-dot"></span>Lebih dari cukup</span></td>
+                </tr>
+                <tr>
+                  <td style="padding-left:14px;"><strong>BOPO</strong> (beban / pendapatan)<br><span style="font-size:10.5px; color:var(--ink-mute); font-family:var(--font-mono);">efisiensi operasional</span></td>
+                  <td class="num"><span class="mono txt-success" style="font-weight:700;">57,8%</span></td>
+                  <td class="num"><span class="mono txt-mute">&lt;75%</span></td>
+                  <td><span class="sev sev-success"><span class="sev-dot"></span>Efisien</span></td>
+                </tr>
+                <tr>
+                  <td style="padding-left:14px;"><strong>Plafon utilization</strong><br><span style="font-size:10.5px; color:var(--ink-mute); font-family:var(--font-mono);">piutang / total plafon</span></td>
+                  <td class="num"><span class="mono" style="color:var(--accent); font-weight:700;">71%</span></td>
+                  <td class="num"><span class="mono txt-mute">60-80%</span></td>
+                  <td><span class="sev sev-success"><span class="sev-dot"></span>Optimal</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      </div><!-- end tab-keuangan -->
+
+      <div class="foot">
+        <span>Laporan UKB di-refresh real-time, sync ke Finance konsolidasi nightly, NPL Mei tembus batas 5% (Furniture &amp; Motor)</span>
+        <span style="display:flex; align-items:center; gap:6px;">system online, v2.0-uipro</span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+function ukbTab(name){
+  document.querySelectorAll('.ukb-tab').forEach(btn => {
+    const active = btn.dataset.tab === name;
+    btn.classList.toggle('active', active);
+    btn.style.color = active ? 'var(--ink)' : 'var(--ink-mute)';
+    // toggle underline
+    btn.querySelectorAll('.ukb-tab-underline').forEach(el => el.remove());
+    if (active) {
+      const u = document.createElement('span');
+      u.className = 'ukb-tab-underline';
+      u.style.cssText = 'position:absolute; left:0; right:0; bottom:-2px; height:2px; background:var(--color-ink);';
+      btn.appendChild(u);
+    }
+  });
+  document.querySelectorAll('.ukb-tab-panel').forEach(p => {
+    p.style.display = (p.id === 'tab-' + name) ? '' : 'none';
+  });
+  const lbl = document.querySelector('.ukb-tab-label');
+  if (lbl) {
+    lbl.textContent = name === 'unit'
+      ? 'operasional, 47 kontrak aktif'
+      : 'keuangan, YTD Jan-Mei 2026';
+  }
+}
+</script>
+
+<script src="engine.js"></script>
+<script src="goods.js"></script>
+<script src="charts.js"></script>
+<script src="anim.js"></script>
+</body>
+</html>

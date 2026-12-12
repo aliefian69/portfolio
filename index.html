@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aliefian El Islamy · AI Engineer</title>
+<meta name="description" content="I build AI systems that take the repetitive work off your team.">
+<meta name="theme-color" content="#1c120c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aliefian El Islamy · AI Engineer">
+<meta property="og:description" content="I build AI systems that take the repetitive work off your team.">
+<meta property="og:url" content="https://portofolio.aliefian.tech/">
+<meta property="og:image" content="https://portofolio.aliefian.tech/assets/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%231c120c' stroke='%23c2a066' stroke-width='1.6'/%3E%3Ctext x='16' y='21.5' font-family='Georgia,serif' font-style='italic' font-size='15' text-anchor='middle' fill='%23e3cc9a'%3EAE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261222">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to the work</a>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="mono" aria-hidden="true">AE</span><span class="name">Aliefian El Islamy</span></a>
+    <nav aria-label="Main">
+      <a href="#services" data-i18n="nav.services"></a><a href="#work" data-i18n="nav.work"></a>
+      <a href="#creative" data-i18n="nav.creative"></a>
+      <a href="#how" data-i18n="nav.how"></a>
+      <a href="#about" data-i18n="nav.about"></a>
+    </nav>
+    <span class="lang" role="group" aria-label="Language"><button type="button" data-lang-btn="en">EN</button><button type="button" data-lang-btn="id">ID</button></span>
+    <a class="btn small" href="#contact" data-i18n="nav.contact"></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-stage">
+      <picture class="portrait">
+        <source media="(max-width: 960px)" srcset="assets/hero-hp.webp?v=4k" width="1400" height="1802">
+        <img src="assets/hero-1920.webp?v=4k" srcset="assets/hero-1920.webp?v=4k 1920w, assets/hero.webp?v=4k 3840w" sizes="100vw" alt="Aliefian El Islamy in a brown suit" width="3840" height="2161" fetchpriority="high">
+      </picture>
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <p class="tag intro" data-i18n="hero.tag"></p>
+          <h1 class="intro" data-i18n="hero.title" data-i18n-html></h1>
+          <p class="sub intro" data-i18n="hero.sub"></p>
+          <p class="actions intro">
+            <a class="btn" href="#featured" data-i18n="hero.cta"></a>
+            <a class="btn ghost" href="#contact" data-i18n="nav.contact"></a>
+          </p>
+          <p class="since intro" data-i18n="hero.since"></p>
+        </div>
+      </div>
+    </div>
+    <ul class="stats wrap">
+      <li><b data-stat="">0</b><span data-i18n="stat.a"></span></li>
+      <li><b data-stat="client">0</b><span data-i18n="stat.b"></span></li>
+      <li><b data-stat="own">0</b><span data-i18n="stat.c"></span></li>
+      <li><b data-count="21">21</b><span data-i18n="stat.d"></span></li>
+    </ul>
+  </section>
+
+  <section class="sec dark" id="services">
+    <div class="wrap">
+      <h2 class="reveal" data-i18n="svc.title"></h2>
+      <p class="lead reveal" data-i18n="svc.sub"></p>
+      <ul class="svc" id="svc"></ul>
+    </div>
+  </section>
+
+  <section class="sec paper" id="featured">
+    <div class="wrap">
+      <div class="rule" aria-hidden="true"><i></i></div>
+      <h2 class="reveal" data-i18n="feat.title"></h2>
+      <p class="lead reveal" data-i18n="feat.sub"></p>
+      <div id="feats"></div>
+    </div>
+  </section>
+
+  <section class="sec paper" id="work">
+    <div class="wrap">
+      <div class="rule" aria-hidden="true"><i></i></div>
+      <h2 class="reveal" data-i18n="work.title"></h2>
+      <p class="lead reveal" data-i18n="work.sub"></p>
+      <div class="filters" id="filters" role="group" aria-label="Filter"></div>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <section class="sec dark" id="creative">
+    <div class="wrap">
+      <h2 class="reveal" data-i18n="creative.title"></h2>
+      <p class="lead reveal" data-i18n="creative.sub"></p>
+    </div>
+    <div class="marquee reels"><div class="track" id="reels"></div></div>
+    <div class="marquee visuals back"><div class="track" id="visuals"></div></div>
+  </section>
+
+  <section class="sec paper" id="how">
+    <div class="wrap">
+      <div class="rule" aria-hidden="true"><i></i></div>
+      <h2 class="reveal" data-i18n="how.title"></h2>
+      <ol class="how">
+        <li class="reveal"><b>I</b><h3 data-i18n="how.p1h"></h3><p data-i18n="how.p1"></p></li>
+        <li class="reveal"><b>II</b><h3 data-i18n="how.p2h"></h3><p data-i18n="how.p2"></p></li>
+        <li class="reveal"><b>III</b><h3 data-i18n="how.p3h"></h3><p data-i18n="how.p3"></p></li>
+        <li class="reveal"><b>IV</b><h3 data-i18n="how.p4h"></h3><p data-i18n="how.p4"></p></li>
+      </ol>
+      <div class="about" id="about">
+        <h2 class="reveal" data-i18n="about.title"></h2>
+        <div class="reveal">
+          <p data-i18n="about.p1"></p>
+          <p data-i18n="about.p2"></p>
+          <p class="sign">Aliefian El Islamy</p>
+        </div>
+      </div>
+      <div class="skills" id="skills">
+        <h2 class="reveal" data-i18n="skills.title"></h2>
+        <dl id="skillList"></dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact dark" id="contact">
+    <div class="wrap">
+      <span class="seal" aria-hidden="true">AE</span>
+      <h2 class="reveal" data-i18n="contact.title"></h2>
+      <p class="lead reveal" data-i18n="contact.sub"></p>
+      <ul class="links" id="links"></ul>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><p data-i18n="footer.rights"></p></div></footer>
+
+<dialog id="drawer" aria-labelledby="drawerTitle"><div id="drawerBody"></div></dialog>
+<dialog id="viewer">
+  <form method="dialog"><button class="btn ghost small" data-i18n="work.close"></button></form>
+  <div class="stage-view">
+    <div id="viewerBody"></div>
+    <button type="button" class="nav prev" data-move="-1" aria-label="Previous image">&#8249;</button>
+    <button type="button" class="nav next" data-move="1" aria-label="Next image">&#8250;</button>
+    <span id="viewerCount"></span>
+  </div>
+  <p id="viewerCap"></p>
+</dialog>
+
+<script src="data.js?v=20261222"></script>
+<script src="content.js?v=20261222"></script>
+<script src="app.js?v=20261222"></script>
+<script src="i18n.js?v=20261222"></script>
+</body>
+</html>

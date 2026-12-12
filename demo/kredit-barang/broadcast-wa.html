@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Demo aplikasi kredit barang koperasi dengan data karangan.">
+<title>Broadcast WA, Reminder bayar, UKB, Koperasi Demo</title>
+
+<style>
+  :root {
+    --wa-green: var(--color-wa);
+    --wa-green-dark: var(--color-wa-deep);
+    --wa-bg: var(--color-wa-bg);
+    --wa-bubble: var(--color-wa-bubble);
+  }
+
+  .wa-banner {
+    background: var(--wa-green-dark);
+    color: var(--color-cotton); padding: 18px 22px; border-radius: 14px;
+    margin-bottom: 18px; position: relative; overflow: hidden;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .wa-banner::before {
+    content: ''; position: absolute; top: -50px; right: -30px;
+    width: 220px; height: 220px;
+    background: none;
+    pointer-events: none;
+  }
+  .wa-banner-icon {
+    width: 56px; height: 56px; background: color-mix(in oklab, var(--color-cotton) 15%, transparent);
+    border-radius: 14px; display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .wa-banner-icon svg { width: 32px; height: 32px; color: var(--color-cotton); }
+  .wa-banner h2 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+  .wa-banner p { margin: 2px 0 0; font-size: 12px; opacity: 0.92; font-family: var(--font-mono); }
+  .wa-banner .pill-stat {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+    background: color-mix(in oklab, var(--color-cotton) 15%, transparent); border: 1px solid color-mix(in oklab, var(--color-cotton) 22%, transparent);
+    border-radius: 999px; font-size: 11px; font-family: var(--font-mono); color: var(--color-cotton);
+  }
+
+  .segments { display: flex; flex-wrap: wrap; gap: 8px; }
+  .seg-chip {
+    padding: 9px 14px; background: var(--color-cotton); border: 1.5px solid var(--line);
+    border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12.5px; color: var(--ink-soft); font-weight: 500;
+    transition: background-color var(--t), border-color var(--t), color var(--t);
+  }
+  .seg-chip:hover { border-color: var(--wa-green); color: var(--ink); }
+  .seg-chip.active { background: var(--color-ok-wash); border-color: var(--wa-green); color: var(--wa-green-dark); }
+  .seg-chip .ct { background: var(--bg); color: var(--ink-mute); font-family: var(--font-mono); font-weight: 700; font-size: 11px; padding: 1px 7px; border-radius: 999px; }
+  .seg-chip.active .ct { background: var(--wa-green); color: var(--color-cotton); }
+  .seg-chip.danger.active { background: var(--critical-50); border-color: var(--critical); color: var(--critical); }
+  .seg-chip.danger.active .ct { background: var(--critical); }
+  .seg-chip.warn.active { background: var(--accent-50); border-color: var(--accent); color: var(--color-warn-ink); }
+  .seg-chip.warn.active .ct { background: var(--accent); color: var(--ink); }
+
+  .tpl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+  .tpl-card { padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--color-cotton); cursor: pointer; transition: background-color var(--t), border-color var(--t), color var(--t); position: relative; }
+  .tpl-card:hover { border-color: var(--wa-green); background: color-mix(in oklab, var(--color-wa) 4%, transparent); }
+  .tpl-card.active { border-color: var(--wa-green); background: color-mix(in oklab, var(--color-wa) 6%, transparent); }
+  .tpl-card .tone { font-size: 9.5px;   font-weight: 700; font-family: var(--font-mono); padding: 2px 6px; border-radius: 4px; display: inline-block; margin-bottom: 6px; }
+  .tpl-card .tone.gentle { background: var(--success-50); color: var(--success); }
+  .tpl-card .tone.firm { background: var(--accent-50); color: var(--color-warn-ink); }
+  .tpl-card .tone.stern { background: var(--critical-50); color: var(--critical); }
+  .tpl-card .tone.positive { background: color-mix(in oklab, var(--color-wa) 12%, transparent); color: var(--wa-green-dark); }
+  .tpl-card .tone.medium { background: var(--primary-50); color: var(--primary); }
+  .tpl-card .tone.custom { background: var(--bg); color: var(--ink-soft); }
+  .tpl-card h4 { margin: 0; font-size: 13px; font-weight: 600; color: var(--ink); }
+  .tpl-card p { margin: 4px 0 0; font-size: 11px; color: var(--ink-mute); font-family: var(--font-mono); line-height: 1.45; }
+
+  .editor-grid { display: grid; grid-template-columns: 1fr 380px; gap: 16px; align-items: start; }
+  @media (max-width: 1200px) { .editor-grid { grid-template-columns: 1fr; } }
+
+  .msg-textarea {
+    width: 100%; min-height: 220px; padding: 14px 16px;
+    border: 1.5px solid var(--line); border-radius: 12px;
+    font-family: var(--font-body); font-size: 13.5px; line-height: 1.65;
+    color: var(--ink); background: var(--color-cotton); resize: vertical;
+  }
+  .msg-textarea:focus { outline: none; border-color: var(--wa-green); box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-wa) 10%, transparent); }
+  .var-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+  .var-chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; font-family: var(--font-mono); font-size: 11px; color: var(--ink-soft); cursor: pointer; }
+  .var-chip:hover { background: color-mix(in oklab, var(--color-wa) 8%, transparent); border-color: var(--wa-green); color: var(--wa-green-dark); }
+  .var-chip code { background: var(--color-cotton); padding: 1px 5px; border-radius: 4px; font-size: 10px; color: var(--wa-green-dark); }
+
+  .wa-preview {
+    background: var(--wa-bg);
+    border-radius: 16px; padding: 16px 14px;
+    border: 1px solid var(--line);
+    position: relative; min-height: 280px;
+    background-image:
+      color-mix(in oklab, var(--color-cotton) 4%, transparent) 0,
+      var(--color-wa-bg);
+  }
+  .wa-preview-head { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); }
+  .wa-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--wa-green-dark); color: var(--color-cotton); display: grid; place-items: center; font-family: var(--font-mono); font-weight: 700; font-size: 12px; }
+  .wa-preview-head .nm { font-weight: 600; font-size: 13px; color: var(--color-wa-deep); }
+  .wa-preview-head .st { font-size: 10.5px; color: var(--ink-mute); font-family: var(--font-mono); }
+  .wa-bubble {
+    background: var(--wa-bubble); padding: 10px 12px; border-radius: 8px 8px 8px 2px;
+    font-size: 13px; line-height: 1.55; color: var(--color-wa-ink); white-space: pre-wrap;
+    box-shadow: 0 1px 1px color-mix(in oklab, var(--color-ink) 8%, transparent); max-width: 92%;
+  }
+  .wa-time { font-size: 9.5px; color: var(--ink-mute); margin-top: 4px; text-align: right; font-family: var(--font-mono); }
+
+  .recipient-tbl-wrap { background: var(--bg-panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-top: 14px; }
+  .recipient-tbl { width: 100%; border-collapse: collapse; }
+  .recipient-tbl thead th { font-size: 10.5px;  
+    color: var(--ink-mute); font-weight: 600; padding: 10px 12px; text-align: left;
+    background: var(--bg); border-bottom: 1px solid var(--line); font-family: var(--font-mono); }
+  .recipient-tbl thead th.num { text-align: right; }
+  .recipient-tbl tbody tr { border-bottom: 1px solid var(--line-soft); }
+  .recipient-tbl tbody tr:last-child { border-bottom: none; }
+  .recipient-tbl td { padding: 9px 12px; font-size: 12px; color: var(--ink); }
+  .recipient-tbl td.num { text-align: right; font-family: var(--font-mono); }
+  .recipient-tbl td.mono { font-family: var(--font-mono); font-size: 11.5px; }
+  .recipient-tbl .pname { font-weight: 600; color: var(--ink); }
+  .recipient-tbl .psub { color: var(--ink-mute); font-size: 10.5px; font-family: var(--font-mono); }
+
+  .wa-status { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 700; font-family: var(--font-mono); padding: 2px 7px; border-radius: 999px; }
+  .wa-status.on { background: color-mix(in oklab, var(--color-wa) 12%, transparent); color: var(--wa-green-dark); }
+  .wa-status.off { background: var(--critical-50); color: var(--critical); }
+  .wa-status .dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+
+  .send-cta {
+    background: var(--wa-green-dark);
+    color: var(--color-cotton); border: none; padding: 12px 22px; border-radius: 999px;
+    font-weight: 700; font-size: 13px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+    box-shadow: 0 4px 14px color-mix(in oklab, var(--color-wa) 35%, transparent);
+  }
+  .send-cta svg { width: 16px; height: 16px; stroke: var(--color-cotton); }
+
+  .history-row { display: grid; grid-template-columns: 90px 1fr auto; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--line-soft); align-items: center; }
+  .history-row:last-child { border-bottom: none; }
+  .history-row .when { font-family: var(--font-mono); font-size: 11px; color: var(--ink-mute); }
+  .history-row .what .title { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+  .history-row .what .sub { font-size: 11px; color: var(--ink-mute); font-family: var(--font-mono); margin-top: 2px; }
+  .history-row .stats { display: flex; gap: 12px; font-size: 11.5px; font-family: var(--font-mono); }
+  .history-row .stats span { color: var(--ink-mute); }
+  .history-row .stats strong { color: var(--ink); }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style id="samar-instansi">.brand-name,.brand-label,.brand-head .brand-text,.auth-brand-head .b-name,.member-header .parent,.member-header .unit,.member-header .name-unit{filter:blur(5px);user-select:none}</style>
+</head>
+<body data-page="broadcast-wa">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 12L12 3l9 9"/><path d="M5 10v10h14V10"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></symbol>
+    <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M11 3 8 9l4 12 4-12-3-6"/><path d="M2 9h20"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M16 8H8"/><path d="M16 12H8"/><path d="M13 16H8"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="m2 7 1-4h18l1 4"/><path d="M3 7v13a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V7"/><path d="M3 7c0 1.66 1.34 3 3 3s3-1.34 3-3"/><path d="M9 7c0 1.66 1.34 3 3 3s3-1.34 3-3"/><path d="M15 7c0 1.66 1.34 3 3 3s3-1.34 3-3"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-4 7 4"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/></symbol>
+    <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><polyline points="6 15 12 9 18 15"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></symbol>
+    <symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="M16.71 13.88l.7.71-2.82 2.82"/></symbol>
+    <symbol id="i-pie" viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+    <symbol id="i-credit" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="12" r="2"/><line x1="14" y1="10" x2="20" y2="10"/><line x1="14" y1="14" x2="20" y2="14"/></symbol>
+    <symbol id="i-cycle" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/><path d="M20.49 15a9 9 0 0 1-14.85 3.36L1 14"/></symbol>
+    <symbol id="i-percent" viewBox="0 0 24 24"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+    <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="i-bar" viewBox="0 0 24 24"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z"/><path d="M19 14l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z"/><path d="M5 17l.6 1.5 1.5.6-1.5.6L5 21.2l-.6-1.5-1.5-.6 1.5-.6z"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3 11l18-8v18l-18-8"/><path d="M11 18l-2 4h-2l-2-4"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M20.5 3.5A11.7 11.7 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6A11.9 11.9 0 0 0 12 24c6.6 0 12-5.4 12-12 0-3.2-1.3-6.2-3.5-8.5z" fill="currentColor" stroke="none"/><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3 2.1 3.2 5.1 4.5c.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4 0-.2-.3-.2-.5-.3z" fill="white" stroke="none"/></symbol>
+    <symbol id="i-clock-history" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/><polyline points="3 12 5 10 7 12"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  </defs>
+</svg>
+
+
+<div class="app">
+
+  <!-- ============================ SIDEBAR ============================ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <div class="brand-name">
+        <span class="top">Koperasi Kredit Barang</span>
+        <span class="sub">Koperasi Demo</span>
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Operasional</div>
+      <a href="dashboard.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Dashboard</a>
+      <a href="anggota.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Daftar anggota</a>
+      <a href="kredit-barang.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-credit"/></svg>Kontrak kredit<span class="badge">47</span></a>
+      <a href="cicilan.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-cycle"/></svg>Cicilan</a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Operasional</div>
+      <a href="kredit-approval.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Approval<span class="badge">3</span></a>
+      <a href="tunggakan.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>Tunggakan<span class="badge">8</span></a>
+      <a href="broadcast-wa.html" class="nav-item active"><svg class="ic" aria-hidden="true"><use href="#i-megaphone"/></svg>Broadcast WA<span class="badge" style="background:var(--color-wa); color:var(--color-cotton);">23</span></a>
+      <a href="restruktur.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-cycle"/></svg>Restruktur<span class="badge">2</span></a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Pelaporan</div>
+      <a href="tarif.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>Tarif resmi</a>
+      <a href="laporan.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg>Laporan UKB</a>
+      <a href="audit.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Audit log</a>
+    </div>
+
+    <div class="sidebar-foot">
+      <div class="avatar-dot">HK</div>
+      <div>
+        <div class="who">Hartati K.</div>
+        <div class="role">Manajer, UKB</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============================ MAIN ============================ -->
+  <div class="main">
+
+    <header class="topbar">
+      <div class="crumb">
+        <span class="live-dot"></span>
+        UKB <span class="txt-mute">›</span> <strong>Broadcast WA</strong>
+      </div>
+      <input class="search" placeholder="Cari riwayat broadcast, anggota, atau template...">
+      <div class="topbar-right">
+        <span class="chip">Mei 2026 <svg class="ic ic-sm" aria-hidden="true"><use href="#i-down"/></svg></span>
+        <button class="icon-btn"><svg class="ic" style="stroke:var(--ink-soft);" aria-hidden="true"><use href="#i-bell"/></svg><span class="alert-dot"></span></button>
+        <div class="avatar-dot" style="width:34px; height:34px;">HK</div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- BANNER -->
+      <div class="wa-banner">
+        <div class="wa-banner-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" role="img" aria-label="Grafik"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </div>
+        <div style="flex:1;">
+          <h2>Broadcast WhatsApp untuk debitur UKB</h2>
+          <p>Reminder cicilan otomatis, H-3, H-1, telat, restrukturisasi, template disetujui pengurus</p>
+          <div style="display:flex; gap:6px; margin-top:8px; flex-wrap:wrap;">
+            <span class="pill-stat">WhatsApp Business API, terhubung</span>
+            <span class="pill-stat">Bulan ini: 312 broadcast, delivery 98,4%</span>
+            <span class="pill-stat">Auto-reminder: aktif</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1. SEGMENT -->
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-head">
+          <div>
+            <h3>1. Pilih segmen penerima</h3>
+            <div class="desc">target audiens berdasarkan status cicilan kontrak</div>
+          </div>
+          <span class="sev sev-info">23 anggota terpilih</span>
+        </div>
+        <div class="card-body">
+          <div class="segments">
+            <span class="seg-chip warn active">Akan jatuh tempo H-3 <span class="ct">11</span></span>
+            <span class="seg-chip warn active">Akan jatuh tempo H-1 <span class="ct">4</span></span>
+            <span class="seg-chip danger active">Telat 1-7 hari <span class="ct">3</span></span>
+            <span class="seg-chip danger">Telat 8-30 hari <span class="ct">2</span></span>
+            <span class="seg-chip danger">Telat &gt; 30 hari <span class="ct">3</span></span>
+            <span class="seg-chip">Cicilan selesai (apresiasi) <span class="ct">5</span></span>
+            <span class="seg-chip">Kontrak baru cair <span class="ct">12</span></span>
+            <span class="seg-chip">Semua debitur aktif <span class="ct">47</span></span>
+          </div>
+          <div style="margin-top:12px; padding-top:12px; border-top:1px dashed var(--line); display:flex; gap:14px; flex-wrap:wrap; align-items:center; font-size:11.5px; color:var(--ink-mute); font-family:var(--font-mono);">
+            <span>Filter tambahan:</span>
+            <span class="chip">Pos: Semua <svg class="ic ic-sm" aria-hidden="true"><use href="#i-down"/></svg></span>
+            <span class="chip">Kategori: Semua <svg class="ic ic-sm" aria-hidden="true"><use href="#i-down"/></svg></span>
+            <span class="chip">WA aktif: hanya yang nomor valid (23/23) <svg class="ic ic-sm" aria-hidden="true"><use href="#i-check"/></svg></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. TEMPLATE -->
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-head">
+          <div>
+            <h3>2. Pilih template pesan</h3>
+            <div class="desc">5 template standar UKB, sudah disetujui pengurus, bisa custom</div>
+          </div>
+          <a href="#" style="font-size:11.5px; color:var(--primary); font-weight:500; text-decoration:none;">Kelola template</a>
+        </div>
+        <div class="card-body">
+          <div class="tpl-grid">
+            <div class="tpl-card active">
+              <span class="tone gentle">gentle, H-3</span>
+              <h4>Reminder ramah jatuh tempo</h4>
+              <p>"Selamat siang Pak/Bu, kami ingatkan cicilan KRD jatuh tempo 3 hari lagi..."</p>
+            </div>
+            <div class="tpl-card">
+              <span class="tone medium">medium, H-1</span>
+              <h4>Reminder mendesak H-1</h4>
+              <p>"Cicilan jatuh tempo besok. Mohon pembayaran melalui transfer..."</p>
+            </div>
+            <div class="tpl-card">
+              <span class="tone firm">firm, telat 1-7</span>
+              <h4>Notifikasi telat &amp; denda</h4>
+              <p>"Cicilan ke-{{cicilan}} sudah lewat tempo {{telat}} hari. Denda Rp {{denda}}..."</p>
+            </div>
+            <div class="tpl-card">
+              <span class="tone stern">stern, telat &gt; 30</span>
+              <h4>Eskalasi macet</h4>
+              <p>"Cicilan macet 30+ hari. Mohon segera hubungi pos pelayanan untuk opsi restrukturisasi..."</p>
+            </div>
+            <div class="tpl-card">
+              <span class="tone positive">positive, lunas</span>
+              <h4>Apresiasi cicilan lunas</h4>
+              <p>"Terima kasih sudah melunasi cicilan tepat waktu. Track record Anda lancar..."</p>
+            </div>
+            <div class="tpl-card">
+              <span class="tone custom">custom</span>
+              <h4>Pesan kustom</h4>
+              <p>Tulis pesan dari kosong dengan variabel dinamis seperti {{nama}} dan {{nominal}}.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. EDITOR + PREVIEW -->
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-head">
+          <div>
+            <h3>3. Edit pesan &amp; preview</h3>
+            <div class="desc">template "Reminder ramah jatuh tempo", 11 penerima H-3</div>
+          </div>
+          <span class="wa-status on">auto-personalize on</span>
+        </div>
+        <div class="card-body">
+          <div class="editor-grid">
+            <div>
+              <textarea class="msg-textarea">Assalamualaikum, Bapak/Ibu {{nama}}.
+
+Salam dari Koperasi Demo s.d. Unit Kredit Barang.
+
+Kami informasikan bahwa cicilan kontrak {{kontrak}} ({{barang}}) akan jatuh tempo pada {{tgl_tempo}}.
+
+Rincian:
+• Cicilan ke-{{cicilan_ke}} dari {{tenor}}
+• Nominal: Rp {{nominal}}
+• No. rekening: BRI 0123-01-456789-50-9 a.n. Koperasi Demo
+
+Mohon kiranya dapat dibayarkan sebelum tanggal tersebut agar tidak terkena denda 0,5% per hari telat.
+
+Terima kasih atas kerjasamanya.
+Hartati K. s.d. Manajer UKB</textarea>
+              <div class="var-bar">
+                <span class="var-chip"><code>{{nama}}</code> nama anggota</span>
+                <span class="var-chip"><code>{{kontrak}}</code> ID kontrak</span>
+                <span class="var-chip"><code>{{barang}}</code> nama barang</span>
+                <span class="var-chip"><code>{{tgl_tempo}}</code> tanggal jatuh tempo</span>
+                <span class="var-chip"><code>{{cicilan_ke}}</code> nomor cicilan</span>
+                <span class="var-chip"><code>{{tenor}}</code> total tenor</span>
+                <span class="var-chip"><code>{{nominal}}</code> jumlah cicilan</span>
+                <span class="var-chip"><code>{{sisa_hutang}}</code> sisa</span>
+                <span class="var-chip"><code>{{denda}}</code> denda akumulasi</span>
+              </div>
+              <div style="margin-top:14px; padding:10px 14px; background:var(--bg); border-radius:10px; font-size:11.5px; color:var(--ink-mute); font-family:var(--font-mono); display:flex; gap:14px; align-items:center; flex-wrap:wrap;">
+                <span><strong style="color:var(--ink);">432 karakter</strong>, 3 segmen WhatsApp</span>
+                <span>•</span>
+                <span data-rk>Estimasi delivery: <strong style="color:var(--success);">98,4%</strong>, 11 penerima, 11 × Rp 30 = Rp 330</span>
+              </div>
+            </div>
+
+            <div class="wa-preview">
+              <div class="wa-preview-head">
+                <div class="wa-avatar">SH</div>
+                <div>
+                  <div class="nm">Suparman Pusat</div>
+                  <div class="st">+62 813-9876-5432, last seen 10 menit lalu</div>
+                </div>
+              </div>
+              <div class="wa-bubble">Assalamualaikum, Bapak/Ibu <strong>Suparman Pusat</strong>.
+
+Salam dari Koperasi Demo s.d. Unit Kredit Barang.
+
+Kami informasikan bahwa cicilan kontrak <strong>KRD-2026-0102</strong> (AC split Panasonic 1/2 PK) akan jatuh tempo pada <strong>13 Mei 2026</strong>.
+
+Rincian:
+• Cicilan ke-<strong>4</strong> dari <strong>12</strong>
+• Nominal: Rp <strong>270.000</strong>
+• No. rekening: BRI 0123-01-456789-50-9 a.n. Koperasi Demo
+
+Mohon kiranya dapat dibayarkan sebelum tanggal tersebut agar tidak terkena denda 0,5% per hari telat.
+
+Terima kasih atas kerjasamanya.
+Hartati K. s.d. Manajer UKB</div>
+              <div class="wa-time">12.34 ✓✓</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. RECIPIENTS LIST -->
+      <div class="recipient-tbl-wrap">
+        <div class="card-head" style="border-bottom:1px solid var(--line); padding:14px 18px;">
+          <div>
+            <h3>4. Konfirmasi penerima (23)</h3>
+            <div class="desc">centang untuk skip, klik anggota untuk preview personalisasi</div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn">Pilih semua</button>
+            <button class="btn">Skip yang dipilih</button>
+          </div>
+        </div>
+        <table class="recipient-tbl">
+          <thead>
+            <tr>
+              <th style="width:38px;"><input type="checkbox" class="check" checked></th>
+              <th>Anggota</th>
+              <th>No. WA</th>
+              <th>Kontrak</th>
+              <th class="num">Nominal cicilan</th>
+              <th>Tempo</th>
+              <th>WA</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="checkbox" class="check" checked></td>
+              <td>
+                <div class="pname">Suparman Pusat</div>
+                <div class="psub">KOP-2024-0102, Utara</div>
+              </td>
+              <td class="mono">+62 813-9876-5432</td>
+              <td class="mono">KRD-2026-0102</td>
+              <td class="num">Rp 270.000</td>
+              <td class="mono">13 Mei, H-3</td>
+              <td><span class="wa-status on">aktif</span></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" class="check" checked></td>
+              <td>
+                <div class="pname">Dewi Lestari</div>
+                <div class="psub">KOP-2024-0138, Pusat</div>
+              </td>
+              <td class="mono">+62 821-4456-7788</td>
+              <td class="mono">KRD-2026-0138</td>
+              <td class="num">Rp 94.500</td>
+              <td class="mono">13 Mei, H-3</td>
+              <td><span class="wa-status on">aktif</span></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" class="check" checked></td>
+              <td>
+                <div class="pname">Ahmad Surya</div>
+                <div class="psub">KOP-2024-0142, Pusat</div>
+              </td>
+              <td class="mono">+62 856-7711-2233</td>
+              <td class="mono">KRD-2026-0142</td>
+              <td class="num">Rp 150.000</td>
+              <td class="mono">13 Mei, H-3</td>
+              <td><span class="wa-status on">aktif</span></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" class="check" checked></td>
+              <td>
+                <div class="pname">Siti Nurhaliza</div>
+                <div class="psub">KOP-2024-0141, Bandung</div>
+              </td>
+              <td class="mono">+62 877-9988-1100</td>
+              <td class="mono">KRD-2026-0141</td>
+              <td class="num">Rp 158.000</td>
+              <td class="mono">13 Mei, H-3</td>
+              <td><span class="wa-status on">aktif</span></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" class="check" checked></td>
+              <td>
+                <div class="pname">Hendra Kurniawan</div>
+                <div class="psub">KOP-2024-0134, Pusat</div>
+              </td>
+              <td class="mono">+62 812-1100-9988</td>
+              <td class="mono">KRD-2026-0134</td>
+              <td class="num">Rp 71.000</td>
+              <td class="mono">13 Mei, H-3</td>
+              <td><span class="wa-status on">aktif</span></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" class="check" checked></td>
+              <td>
+                <div class="pname">Pratama Nugroho</div>
+                <div class="psub">KOP-2024-0137, Bogor</div>
+              </td>
+              <td class="mono">+62 813-2244-5566</td>
+              <td class="mono">KRD-2026-0137</td>
+              <td class="num">Rp 200.000</td>
+              <td class="mono">13 Mei, H-3</td>
+              <td><span class="wa-status on">aktif</span></td>
+            </tr>
+            <tr style="opacity:0.55;">
+              <td><input type="checkbox" class="check"></td>
+              <td>
+                <div class="pname">Yuni Astuti</div>
+                <div class="psub">KOP-2024-0125, Utara</div>
+              </td>
+              <td class="mono">+62 815-3322-1100</td>
+              <td class="mono">KRD-2026-0125</td>
+              <td class="num">Rp 131.000</td>
+              <td class="mono">13 Mei, H-3</td>
+              <td><span class="wa-status off">nomor lama</span></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" class="check" checked></td>
+              <td>
+                <div class="pname">Ratna Komala</div>
+                <div class="psub">KOP-2024-0114, Bandung</div>
+              </td>
+              <td class="mono">+62 858-4455-6677</td>
+              <td class="mono">KRD-2026-0114</td>
+              <td class="num">Rp 123.000</td>
+              <td class="mono">13 Mei, H-3</td>
+              <td><span class="wa-status on">aktif</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="padding:10px 18px; background:var(--bg); border-top:1px solid var(--line); font-size:11.5px; color:var(--ink-mute); font-family:var(--font-mono);">
+          Menampilkan 8 dari 23 penerima, 1 nomor lama akan auto-skip
+        </div>
+      </div>
+
+      <!-- ACTION FOOTER -->
+      <div class="card" style="margin-top:18px; padding:14px 20px; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; background:color-mix(in oklab, var(--color-wa) 6%, transparent); border-color:color-mix(in oklab, var(--color-wa) 20%, transparent);">
+        <div data-rk style="font-size:12.5px; color:var(--ink-soft); line-height:1.55; max-width:540px;">
+          <strong style="color:var(--ink);">Kirim sekarang</strong>, 22 pesan akan dikirim (1 skip), estimasi delivery 21 sukses (98,4%). Riwayat tersimpan di Audit log.
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn">Simpan draft</button>
+          <button class="btn">Jadwalkan</button>
+          <button class="send-cta"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" role="img" aria-label="Grafik"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>Kirim 22 broadcast</button>
+        </div>
+      </div>
+
+      <!-- HISTORY -->
+      <div class="card" style="margin-top:18px;">
+        <div class="card-head">
+          <div>
+            <h3>Riwayat broadcast 7 hari terakhir</h3>
+            <div class="desc">312 broadcast bulan ini, delivery rate 98,4%</div>
+          </div>
+          <a href="audit.html" style="font-size:11.5px; color:var(--primary); font-weight:500; text-decoration:none;">Lihat semua di Audit log</a>
+        </div>
+        <div class="card-body" style="padding:0;">
+          <div class="history-row">
+            <div class="when">10 Mei 08:30</div>
+            <div class="what">
+              <div class="title">Reminder H-3 jatuh tempo Mei</div>
+              <div class="sub">template gentle, 11 penerima, Hartati K.</div>
+            </div>
+            <div class="stats">
+              <span>terkirim <strong class="txt-success">11</strong></span>
+              <span>dibaca <strong>9</strong></span>
+              <span>balas <strong>3</strong></span>
+            </div>
+          </div>
+          <div class="history-row">
+            <div class="when">8 Mei 14:15</div>
+            <div class="what">
+              <div class="title">Notifikasi telat 30+ hari</div>
+              <div class="sub">template stern, 2 penerima (Ningsih P., Suparman H.), Hartati K.</div>
+            </div>
+            <div class="stats">
+              <span>terkirim <strong class="txt-success">2</strong></span>
+              <span>dibaca <strong>2</strong></span>
+              <span>balas <strong>1</strong></span>
+            </div>
+          </div>
+          <div class="history-row">
+            <div class="when">5 Mei 09:00</div>
+            <div class="what">
+              <div class="title">Apresiasi cicilan lunas April</div>
+              <div class="sub">template positive, 18 penerima, auto-trigger</div>
+            </div>
+            <div class="stats">
+              <span>terkirim <strong class="txt-success">18</strong></span>
+              <span>dibaca <strong>16</strong></span>
+              <span>balas <strong>4</strong></span>
+            </div>
+          </div>
+          <div class="history-row">
+            <div class="when">3 Mei 16:40</div>
+            <div class="what">
+              <div class="title">Broadcast kontrak baru cair</div>
+              <div class="sub">custom, 4 penerima, welcome akad murabahah</div>
+            </div>
+            <div class="stats">
+              <span>terkirim <strong class="txt-success">4</strong></span>
+              <span>dibaca <strong>4</strong></span>
+              <span>balas <strong>2</strong></span>
+            </div>
+          </div>
+          <div class="history-row">
+            <div class="when">2 Mei 08:00</div>
+            <div class="what">
+              <div class="title">Reminder H-3 jatuh tempo (akhir April)</div>
+              <div class="sub">template gentle, 14 penerima, scheduled, auto</div>
+            </div>
+            <div class="stats">
+              <span>terkirim <strong class="txt-success">14</strong></span>
+              <span>dibaca <strong>13</strong></span>
+              <span>balas <strong>2</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot">
+        <span>Broadcast WA via WhatsApp Business API, ditandatangani manajer UKB, sync ke <a href="audit.html">Audit log</a> &amp; Finance konsolidasi</span>
+        <span style="display:flex; align-items:center; gap:6px;">WA Business, online, v2.0-uipro</span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="engine.js"></script>
+<script src="goods.js"></script>
+<script src="charts.js"></script>
+<script src="anim.js"></script>
+</body>
+</html>

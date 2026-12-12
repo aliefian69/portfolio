@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Demo aplikasi kredit barang koperasi dengan data karangan.">
+<title>Masuk, UKB, Koperasi Demo</title>
+
+<style>
+  /* ===== Auth shell (v2) ===== */
+  .auth-shell {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    background: var(--bg);
+  }
+
+  /* Left brand panel */
+  .auth-brand {
+    background: var(--bg-sidebar);
+    color: var(--color-cotton);
+    padding: 44px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .auth-brand::after {
+    content: '';
+    position: absolute; right: -120px; bottom: -120px;
+    width: 360px; height: 360px;
+    background: none;
+    pointer-events: none;
+  }
+  .auth-brand-head {
+    display: flex; align-items: center; gap: 14px;
+    position: relative; z-index: 1;
+  }
+  .auth-brand-head img {
+    width: 56px; height: 56px;
+    background: var(--color-cotton);
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 6px 16px color-mix(in oklab, var(--color-ink) 25%, transparent);
+  }
+  .auth-brand-head .b-name {
+    display: flex; flex-direction: column; line-height: 1.2;
+  }
+  .auth-brand-head .b-name .top {
+    color: var(--color-cotton); font-weight: 700; font-size: 16px; letter-spacing: -0.01em;
+  }
+  .auth-brand-head .b-name .sub {
+    color: var(--color-muted-2); font-size: 10px; font-weight: 600;
+      margin-top: 4px;
+  }
+
+  .auth-hero {
+    position: relative; z-index: 1;
+    margin-top: 56px;
+  }
+  .auth-hero .tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: color-mix(in oklab, var(--color-warn) 12%, transparent);
+    border: 1px solid color-mix(in oklab, var(--color-warn) 30%, transparent);
+    color: var(--accent-2);
+    font-family: var(--font-mono);
+    font-size: 10.5px; font-weight: 600;
+    padding: 5px 10px; border-radius: 999px;
+     
+    margin-bottom: 18px;
+  }
+  .auth-hero h1 {
+    font-size: 28px; line-height: 1.25; font-weight: 700;
+    color: var(--color-cotton); margin: 0 0 12px; letter-spacing: -0.02em;
+  }
+  .auth-hero p.lead {
+    color: var(--color-rule); font-size: 14px; line-height: 1.6;
+    margin: 0; max-width: 440px;
+  }
+
+  .feature-list {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; gap: 14px;
+    margin-top: 32px;
+  }
+  .feat-row {
+    display: flex; align-items: center; gap: 12px;
+    color: var(--color-rule); font-size: 13px;
+  }
+  .feat-row .ic-box {
+    width: 36px; height: 36px;
+    background: color-mix(in oklab, var(--color-warn) 10%, transparent);
+    border: 1px solid color-mix(in oklab, var(--color-warn) 25%, transparent);
+    border-radius: 9px;
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .feat-row .ic-box svg {
+    width: 18px; height: 18px;
+    stroke: var(--accent-2);
+    fill: none; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .feat-row .feat-text strong {
+    display: block; color: var(--color-cotton); font-weight: 600; font-size: 13px;
+  }
+  .feat-row .feat-text span {
+    color: var(--color-muted-2); font-size: 11.5px;
+  }
+
+  .auth-brand-foot {
+    position: relative; z-index: 1;
+    color: var(--color-muted); font-size: 11px;
+    font-family: var(--font-mono);
+    
+  }
+
+  /* Right form panel */
+  .auth-form-wrap {
+    background: var(--bg-panel);
+    display: flex; align-items: center; justify-content: center;
+    padding: 40px 32px;
+  }
+  .auth-form {
+    width: 100%; max-width: 380px;
+  }
+  .auth-form h2 {
+    font-size: 22px; font-weight: 700;
+    color: var(--ink); margin: 0 0 6px;
+    letter-spacing: -0.02em;
+  }
+  .auth-form .sub {
+    color: var(--ink-mute); font-size: 13px;
+    margin: 0 0 24px; line-height: 1.5;
+  }
+
+  /* Role tabs — uses .seg v2 pattern, full width */
+  .role-seg {
+    display: grid; grid-template-columns: 1fr 1fr;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 3px;
+    gap: 2px;
+    margin-bottom: 22px;
+  }
+  .role-seg button {
+    background: transparent; border: none;
+    padding: 9px 10px;
+    border-radius: 7px;
+    font-family: var(--font-body); font-weight: 500;
+    font-size: 12px; color: var(--ink-mute);
+    cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: background-color var(--t), border-color var(--t), color var(--t);
+  }
+  .role-seg button:hover { color: var(--ink); }
+  .role-seg button.active {
+    background: var(--primary); color: var(--color-cotton);
+    box-shadow: var(--shadow-sm);
+  }
+  .role-seg button svg {
+    width: 14px; height: 14px;
+    stroke: currentColor; fill: none; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* Form rows */
+  .f-row { margin-bottom: 14px; }
+  .f-row label {
+    display: block; font-size: 11.5px; font-weight: 600;
+    color: var(--ink-soft); margin-bottom: 6px;
+    
+  }
+  .f-input {
+    width: 100%; box-sizing: border-box;
+    padding: 10px 12px;
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-family: var(--font-body); font-size: 13px;
+    color: var(--ink);
+    transition: background-color var(--t), border-color var(--t), color var(--t);
+  }
+  .f-input:focus {
+    outline: none;
+    border-color: var(--primary-2);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent-2) 12%, transparent);
+    background: var(--color-cotton);
+  }
+  .f-input.mono { font-family: var(--font-mono);  }
+
+  .f-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 7px; font-size: 11.5px;
+  }
+  .f-meta a {
+    color: var(--primary); text-decoration: none; font-weight: 500;
+  }
+  .f-meta a:hover { text-decoration: underline; }
+
+  .f-check {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12.5px; color: var(--ink-soft);
+    margin: 4px 0 18px;
+    cursor: pointer;
+  }
+  .f-check input {
+    width: 15px; height: 15px;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+
+  .btn-submit {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 8px;
+    font-family: var(--font-body); font-weight: 600; font-size: 13.5px;
+    background: var(--primary); color: var(--color-cotton);
+    border: 1px solid var(--primary);
+    cursor: pointer;
+    transition: background-color var(--t), border-color var(--t), color var(--t);
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-submit:hover {
+    background: var(--color-ink); border-color: var(--color-ink);
+    box-shadow: var(--shadow-md);
+  }
+  .btn-submit svg {
+    width: 15px; height: 15px;
+    stroke: currentColor; fill: none; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* Demo creds box */
+  .demo-box {
+    margin-top: 22px;
+    background: var(--bg);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+  }
+  .demo-box .demo-head {
+    font-size: 10.5px; font-weight: 700;
+    color: var(--ink-soft); 
+    
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .demo-box .demo-head .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+  }
+  .demo-box .demo-list {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-mute);
+    line-height: 1.7;
+  }
+  .demo-box .demo-list .lbl {
+    color: var(--ink-soft); font-weight: 600;
+  }
+
+  .auth-foot {
+    text-align: center; margin-top: 22px;
+    font-size: 11px; color: var(--ink-mute);
+    font-family: var(--font-mono);
+    
+  }
+  .auth-foot a {
+    color: var(--primary); text-decoration: none; font-weight: 500;
+  }
+  .auth-foot a:hover { text-decoration: underline; }
+
+  /* Responsive */
+  @media (max-width: 880px) {
+    .auth-shell { grid-template-columns: 1fr; }
+    .auth-brand {
+      padding: 32px 28px;
+      min-height: auto;
+    }
+    .auth-hero { margin-top: 28px; }
+    .auth-hero h1 { font-size: 22px; }
+    .feature-list { margin-top: 20px; }
+    .auth-brand-foot { margin-top: 22px; }
+    .auth-form-wrap { padding: 32px 24px; }
+  }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style id="samar-instansi">.brand-name,.brand-label,.brand-head .brand-text,.auth-brand-head .b-name,.member-header .parent,.member-header .unit,.member-header .name-unit{filter:blur(5px);user-select:none}</style>
+</head>
+<body data-page="login">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 12L12 3l9 9"/><path d="M5 10v10h14V10"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></symbol>
+    <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M11 3 8 9l4 12 4-12-3-6"/><path d="M2 9h20"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M16 8H8"/><path d="M16 12H8"/><path d="M13 16H8"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="m2 7 1-4h18l1 4"/><path d="M3 7v13a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V7"/><path d="M3 7c0 1.66 1.34 3 3 3s3-1.34 3-3"/><path d="M9 7c0 1.66 1.34 3 3 3s3-1.34 3-3"/><path d="M15 7c0 1.66 1.34 3 3 3s3-1.34 3-3"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-4 7 4"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/></symbol>
+    <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><polyline points="6 15 12 9 18 15"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></symbol>
+    <symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="M16.71 13.88l.7.71-2.82 2.82"/></symbol>
+    <symbol id="i-pie" viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+    <symbol id="i-credit" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="12" r="2"/><line x1="14" y1="10" x2="20" y2="10"/><line x1="14" y1="14" x2="20" y2="14"/></symbol>
+    <symbol id="i-cycle" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/><path d="M20.49 15a9 9 0 0 1-14.85 3.36L1 14"/></symbol>
+    <symbol id="i-percent" viewBox="0 0 24 24"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+    <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="i-bar" viewBox="0 0 24 24"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z"/><path d="M19 14l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z"/><path d="M5 17l.6 1.5 1.5.6-1.5.6L5 21.2l-.6-1.5-1.5-.6 1.5-.6z"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3 11l18-8v18l-18-8"/><path d="M11 18l-2 4h-2l-2-4"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M20.5 3.5A11.7 11.7 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6A11.9 11.9 0 0 0 12 24c6.6 0 12-5.4 12-12 0-3.2-1.3-6.2-3.5-8.5z" fill="currentColor" stroke="none"/><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3 2.1 3.2 5.1 4.5c.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4 0-.2-.3-.2-.5-.3z" fill="white" stroke="none"/></symbol>
+    <symbol id="i-clock-history" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/><polyline points="3 12 5 10 7 12"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  </defs>
+</svg>
+
+
+<div class="auth-shell">
+
+  <!-- ============== LEFT: BRAND PANEL ============== -->
+  <aside class="auth-brand">
+
+    <div class="auth-brand-head">
+      <img src="logo-samar.png" alt="Logo disamarkan">
+      <div class="b-name">
+        <span class="top">Koperasi Demo</span>
+        <span class="sub">Data karangan</span>
+      </div>
+    </div>
+
+    <div class="auth-hero">
+      <span class="tag">
+        <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Grafik"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        Modul UKB
+      </span>
+      <h1>Kredit barang anggota, rapih dari akad sampai pelunasan.</h1>
+      <p class="lead">Akses approval kontrak, monitoring cicilan, dan tunggakan anggota dalam satu meja kerja.</p>
+    </div>
+
+    <div class="feature-list">
+      <div class="feat-row">
+        <div class="ic-box"><svg aria-hidden="true"><use href="#i-credit"/></svg></div>
+        <div class="feat-text">
+          <strong>Approval kontrak</strong>
+          <span>Review pengajuan + verifikasi dokumen anggota</span>
+        </div>
+      </div>
+      <div class="feat-row">
+        <div class="ic-box"><svg aria-hidden="true"><use href="#i-cycle"/></svg></div>
+        <div class="feat-text">
+          <strong>Cicilan auto-schedule</strong>
+          <span>Jadwal angsuran ter-generate, reminder otomatis</span>
+        </div>
+      </div>
+      <div class="feat-row">
+        <div class="ic-box"><svg aria-hidden="true"><use href="#i-alert"/></svg></div>
+        <div class="feat-text">
+          <strong>Monitoring tunggakan</strong>
+          <span>NPL real-time, prioritas aksi berdasarkan severity</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-brand-foot">
+      v2.0, UKB, Koperasi Demo
+    </div>
+
+  </aside>
+
+  <!-- ============== RIGHT: FORM PANEL ============== -->
+  <div class="auth-form-wrap">
+    <div class="auth-form">
+
+      <h2>Masuk ke Kredit Barang</h2>
+      <p class="sub">Akses approval kredit, monitoring cicilan, dan tunggakan anggota.</p>
+
+      <!-- Role tabs -->
+      <div class="role-seg" role="tablist">
+        <button class="active" id="tab-petugas" type="button" onclick="switchTab('petugas')">
+          <svg viewBox="0 0 24 24" role="img" aria-label="Grafik"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
+          Petugas kredit
+        </button>
+        <button id="tab-manajer" type="button" onclick="switchTab('manajer')">
+          <svg viewBox="0 0 24 24" role="img" aria-label="Grafik"><path d="M12 2 4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4z"/></svg>
+          Manajer / supervisor
+        </button>
+      </div>
+
+      <!-- PETUGAS KREDIT FORM -->
+      <form id="form-petugas" onsubmit="window.location.href='dashboard.html'; return false;">
+        <div class="f-row">
+          <label for="user-p">Username kerja</label>
+          <input class="f-input mono" id="user-p" type="text" value="tono.s" autocomplete="off">
+        </div>
+        <div class="f-row">
+          <label for="pass-p">Password</label>
+          <input class="f-input" id="pass-p" type="password" value="petugas123" autocomplete="off">
+          <div class="f-meta">
+            <span style="color:var(--ink-mute);">Min. 8 karakter</span>
+            <a href="#">Lupa password?</a>
+          </div>
+        </div>
+        <label class="f-check">
+          <input type="checkbox" checked>
+          Ingat saya 30 hari di perangkat ini
+        </label>
+        <button type="submit" class="btn-submit">
+          Masuk ke meja kerja
+          <svg viewBox="0 0 24 24" role="img" aria-label="Grafik"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </form>
+
+      <!-- MANAGER FORM (hidden) -->
+      <form id="form-manajer" style="display:none;" onsubmit="window.location.href='dashboard.html'; return false;">
+        <div class="f-row">
+          <label for="user-m">Username kerja</label>
+          <input class="f-input mono" id="user-m" type="text" value="hartati.k" autocomplete="off">
+        </div>
+        <div class="f-row">
+          <label for="pass-m">Password</label>
+          <input class="f-input" id="pass-m" type="password" value="manajer123" autocomplete="off">
+          <div class="f-meta">
+            <span style="color:var(--ink-mute);">Min. 8 karakter</span>
+            <a href="#">Lupa password?</a>
+          </div>
+        </div>
+        <label class="f-check">
+          <input type="checkbox" checked>
+          Ingat saya 30 hari di perangkat ini
+        </label>
+        <button type="submit" class="btn-submit">
+          Masuk ke dashboard manajer
+          <svg viewBox="0 0 24 24" role="img" aria-label="Grafik"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </form>
+
+      <!-- Demo credentials -->
+      <div class="demo-box">
+        <div class="demo-head">
+          
+          Demo credentials
+        </div>
+        <div class="demo-list">
+          <div><span class="lbl">Petugas:</span> tono.s / petugas123</div>
+          <div><span class="lbl">Manajer:</span> hartati.k / manajer123</div>
+        </div>
+      </div>
+
+      <div class="auth-foot">
+        Butuh akses? <a href="#">Hubungi admin UKB</a>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function switchTab(role) {
+    document.getElementById('tab-petugas').classList.toggle('active', role === 'petugas');
+    document.getElementById('tab-manajer').classList.toggle('active', role === 'manajer');
+    document.getElementById('form-petugas').style.display = role === 'petugas' ? 'block' : 'none';
+    document.getElementById('form-manajer').style.display = role === 'manajer' ? 'block' : 'none';
+  }
+</script>
+
+<script src="engine.js"></script>
+<script src="goods.js"></script>
+<script src="charts.js"></script>
+<script src="anim.js"></script>
+</body>
+</html>

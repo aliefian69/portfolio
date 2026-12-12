@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Demo aplikasi simpan pinjam koperasi dengan data karangan.">
+<title>Pos pelayanan, USP, Koperasi Demo</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style id="samar-instansi">.brand-name,.brand-label,.brand-head .brand-text,.auth-brand-head .b-name,.member-header .parent,.member-header .unit,.member-header .name-unit{filter:blur(5px);user-select:none}</style>
+</head>
+<body data-page="cabang">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 12L12 3l9 9"/><path d="M5 10v10h14V10"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></symbol>
+    <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M11 3 8 9l4 12 4-12-3-6"/><path d="M2 9h20"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M16 8H8"/><path d="M16 12H8"/><path d="M13 16H8"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="m2 7 1-4h18l1 4"/><path d="M3 7v13a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V7"/><path d="M3 7c0 1.66 1.34 3 3 3s3-1.34 3-3"/><path d="M9 7c0 1.66 1.34 3 3 3s3-1.34 3-3"/><path d="M15 7c0 1.66 1.34 3 3 3s3-1.34 3-3"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-4 7 4"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/></symbol>
+    <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><polyline points="6 15 12 9 18 15"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></symbol>
+    <symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="M16.71 13.88l.7.71-2.82 2.82"/></symbol>
+    <symbol id="i-pie" viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+    <symbol id="i-credit" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="12" r="2"/><line x1="14" y1="10" x2="20" y2="10"/><line x1="14" y1="14" x2="20" y2="14"/></symbol>
+    <symbol id="i-cycle" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/><path d="M20.49 15a9 9 0 0 1-14.85 3.36L1 14"/></symbol>
+    <symbol id="i-percent" viewBox="0 0 24 24"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+    <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="i-bar" viewBox="0 0 24 24"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z"/><path d="M19 14l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z"/><path d="M5 17l.6 1.5 1.5.6-1.5.6L5 21.2l-.6-1.5-1.5-.6 1.5-.6z"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3 11l18-8v18l-18-8"/><path d="M11 18l-2 4h-2l-2-4"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M20.5 3.5A11.7 11.7 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6A11.9 11.9 0 0 0 12 24c6.6 0 12-5.4 12-12 0-3.2-1.3-6.2-3.5-8.5z" fill="currentColor" stroke="none"/><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3 2.1 3.2 5.1 4.5c.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4 0-.2-.3-.2-.5-.3z" fill="white" stroke="none"/></symbol>
+    <symbol id="i-clock-history" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/><polyline points="3 12 5 10 7 12"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  </defs>
+</svg>
+
+
+<div class="app">
+
+  <!-- ============================ SIDEBAR ============================ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <div class="brand-name">
+        <span class="top">Koperasi Simpan Pinjam</span>
+        <span class="sub">Koperasi Demo</span>
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Operasional</div>
+      <a href="dashboard.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Dashboard</a>
+      <a href="anggota.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Anggota</a>
+      <a href="simpanan.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg>Simpanan</a>
+      <a href="pinjaman.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-coins"/></svg>Pinjaman</a>
+      <a href="cicilan.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-cycle"/></svg>Cicilan</a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Operasional</div>
+      <a href="approval.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Approval<span class="badge">12</span></a>
+      <a href="collector.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg>Collector</a>
+      <a href="broadcast-wa.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-megaphone"/></svg>Broadcast WA<span class="badge" style="background:var(--color-wa); color:var(--color-cotton);">47</span></a>
+      <a href="restruktur.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-cycle"/></svg>Restruktur</a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Pelaporan</div>
+      <a href="tarif.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-tag"/></svg>Tarif resmi</a>
+      <a href="laporan.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg>Laporan</a>
+      <a href="audit.html" class="nav-item"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Audit log</a>
+    </div>
+
+    <div class="sidebar-foot">
+      <div class="avatar-dot">BS</div>
+      <div>
+        <div class="who">Bayu Susanto</div>
+        <div class="role">Manajer USP</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============================ MAIN ============================ -->
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb">
+        <span class="live-dot"></span>
+        USP <span class="txt-mute">›</span> <strong>Pos pelayanan</strong>
+      </div>
+      <input class="search" placeholder="Cari pos, kepala pos, staff...">
+      <div class="topbar-right">
+        <span class="chip">Jakarta, 5 pos <svg class="ic ic-sm" aria-hidden="true"><use href="#i-down"/></svg></span>
+        <button class="icon-btn"><svg class="ic" style="stroke:var(--ink-soft);" aria-hidden="true"><use href="#i-bell"/></svg><span class="alert-dot"></span></button>
+        <div class="avatar-dot" style="width:34px; height:34px;">BS</div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <div class="page-head">
+        <div class="page-title">
+          <h1>Pos pelayanan, Cabang Jakarta</h1>
+          <p class="meta">5 pos aktif, 8.247 anggota, piutang Rp 8,42 M, last sync 09.05.2026 14:32 WIB</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-primary"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Tambah pos</button>
+          <button class="btn"><svg class="ic" aria-hidden="true"><use href="#i-cog"/></svg>Pengaturan</button>
+        </div>
+      </div>
+
+      <!-- HERO KPI 4 -->
+      <div class="hero-grid">
+        <div class="kpi">
+          <div class="kpi-glow"></div>
+          <div class="kpi-row">
+            <div>
+              <div class="lbl">Pos aktif</div>
+              <div class="val">5</div>
+              <div class="sub">semua online, area Jakarta</div>
+            </div>
+            <svg class="ic ic-lg" style="stroke:var(--primary); width:24px; height:24px;" aria-hidden="true"><use href="#i-grid"/></svg>
+          </div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-row">
+            <div>
+              <div class="lbl">Anggota total</div>
+              <div class="val">8.247</div>
+              <div class="delta up"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-up"/></svg>124 baru bulan ini</div>
+            </div>
+            <svg class="ic ic-lg" style="stroke:var(--primary); width:24px; height:24px;" aria-hidden="true"><use href="#i-users"/></svg>
+          </div>
+        </div>
+        <div class="kpi kpi-success">
+          <div class="kpi-glow"></div>
+          <div class="kpi-row">
+            <div>
+              <div class="lbl">Piutang agregat</div>
+              <div class="val">Rp 8,42<small> M</small></div>
+              <div class="delta up"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-up"/></svg>4,2% vs bulan lalu</div>
+            </div>
+            <svg class="kpi-spark" viewBox="0 0 64 28" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="kpiG1" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-opacity="0.25" style="stop-color:var(--color-ok);"/><stop offset="100%" stop-opacity="0" style="stop-color:var(--color-ok);"/></linearGradient></defs>
+              <path d="M0,20 L8,18 L16,17 L24,15 L32,13 L40,11 L48,9 L56,7 L64,5 L64,28 L0,28 Z" fill="url(#kpiG1)"/>
+              <path d="M0,20 L8,18 L16,17 L24,15 L32,13 L40,11 L48,9 L56,7 L64,5" fill="none" stroke-width="1.5" style="stroke:var(--color-ok);"/>
+            </svg>
+          </div>
+        </div>
+        <div class="kpi kpi-accent">
+          <div class="kpi-glow"></div>
+          <div class="kpi-row">
+            <div>
+              <div class="lbl">NPL agregat</div>
+              <div class="val">3,4<small>%</small></div>
+              <div class="delta up"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-down"/></svg>0,3 pp vs bulan lalu</div>
+            </div>
+            <svg class="ic ic-lg" style="stroke:var(--accent); width:24px; height:24px;" aria-hidden="true"><use href="#i-percent"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- CALLOUT Timur -->
+      <div class="card" style="margin: 18px 0; padding:14px 18px; background:var(--critical-50); border-color:var(--color-danger-wash); display:flex; gap:14px; align-items:center;">
+        <svg class="ic ic-lg" style="stroke:var(--critical); width:22px; height:22px; flex-shrink:0;" aria-hidden="true"><use href="#i-alert"/></svg>
+        <div style="font-size:12.5px; color:var(--ink-soft); line-height:1.55; flex:1;">
+          <strong style="color:var(--ink);">Pos Timur</strong>, NPL 6,2% di atas batas wajar 4%. <span data-rk>Telusuri penyebab keterlambatan dan tinjau ulang proses underwriting di kuartal lalu.
+        </span></div>
+        <button class="btn"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Investigasi</button>
+      </div>
+
+      <!-- DAFTAR POS PELAYANAN -->
+      <div class="tbl-wrap" style="margin-bottom:18px;">
+        <div class="card-head" style="border-bottom:1px solid var(--line);">
+          <div>
+            <h3>Daftar pos pelayanan</h3>
+            <div class="desc">5 pos di area Jakarta, baris tersorot = pos yang sedang dibuka</div>
+          </div>
+          <div class="seg" style="padding:2px;">
+            <button class="active">Semua</button>
+            <button>Aktif</button>
+            <button>Maintenance</button>
+          </div>
+        </div>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Nama pos</th>
+              <th>Kepala pos</th>
+              <th>Lokasi</th>
+              <th class="num">Anggota</th>
+              <th class="num">Piutang</th>
+              <th class="num">NPL</th>
+              <th class="num">Pencairan bln ini</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <strong>Pusat</strong>
+                <div style="font-size:10.5px; color:var(--ink-mute); font-family:var(--font-mono); margin-top:2px;">POS-001, sejak 2017</div>
+              </td>
+              <td><span class="owner-pill"><span class="av">BS</span>Bayu Susanto</span></td>
+              <td>Pusat Kota</td>
+              <td class="num"><strong>3.124</strong></td>
+              <td class="num"><strong>Rp 3,2 M</strong></td>
+              <td class="num"><span class="sev sev-success">2,1%</span></td>
+              <td class="num">Rp 580 jt</td>
+              <td><span class="sev sev-success"><span class="sev-dot"></span>Aktif</span></td>
+              <td><a href="#" style="color:var(--primary); font-size:12px; text-decoration:none;">Detail</a></td>
+            </tr>
+            <tr style="background:var(--primary-50);">
+              <td>
+                <strong>Utara</strong>
+                <div style="font-size:10.5px; color:var(--ink-mute); font-family:var(--font-mono); margin-top:2px;">POS-002, sejak 2019</div>
+              </td>
+              <td><span class="owner-pill"><span class="av">HS</span>Hidayat S.</span></td>
+              <td>Utara, Jakarta Timur</td>
+              <td class="num"><strong>1.847</strong></td>
+              <td class="num"><strong>Rp 1,8 M</strong></td>
+              <td class="num"><span class="sev sev-success">2,8%</span></td>
+              <td class="num">Rp 320 jt</td>
+              <td><span class="sev sev-success"><span class="sev-dot"></span>Aktif</span></td>
+              <td><a href="#" style="color:var(--primary); font-size:12px; text-decoration:none; font-weight:600;">Dibuka</a></td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Selatan</strong>
+                <div style="font-size:10.5px; color:var(--ink-mute); font-family:var(--font-mono); margin-top:2px;">POS-003, sejak 2020</div>
+              </td>
+              <td><span class="owner-pill"><span class="av">MW</span>Made Widiana</span></td>
+              <td>Selatan, Jakarta Timur</td>
+              <td class="num"><strong>1.520</strong></td>
+              <td class="num"><strong>Rp 1,5 M</strong></td>
+              <td class="num"><span class="sev sev-medium">4,2%</span></td>
+              <td class="num">Rp 240 jt</td>
+              <td><span class="sev sev-success"><span class="sev-dot"></span>Aktif</span></td>
+              <td><a href="#" style="color:var(--primary); font-size:12px; text-decoration:none;">Detail</a></td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Timur</strong>
+                <div style="font-size:10.5px; color:var(--ink-mute); font-family:var(--font-mono); margin-top:2px;">POS-004, sejak 2022</div>
+              </td>
+              <td><span class="owner-pill"><span class="av">IW</span>Indra Wibowo</span></td>
+              <td>Timur, Bekasi</td>
+              <td class="num"><strong>980</strong></td>
+              <td class="num"><strong>Rp 1,1 M</strong></td>
+              <td class="num"><span class="sev sev-critical"><span class="sev-dot"></span>6,2%</span></td>
+              <td class="num">Rp 165 jt</td>
+              <td><span class="sev sev-success"><span class="sev-dot"></span>Aktif</span></td>
+              <td><a href="#" style="color:var(--critical); font-size:12px; text-decoration:none; font-weight:600;">Tinjau</a></td>
+            </tr>
+            <tr>
+              <td>
+                <strong>Barat</strong>
+                <div style="font-size:10.5px; color:var(--ink-mute); font-family:var(--font-mono); margin-top:2px;">POS-005, sejak 2023</div>
+              </td>
+              <td><span class="owner-pill"><span class="av">MS</span>Maya Sari</span></td>
+              <td>Barat, Jakarta Utara</td>
+              <td class="num"><strong>776</strong></td>
+              <td class="num"><strong>Rp 0,82 M</strong></td>
+              <td class="num"><span class="sev sev-success">1,9%</span></td>
+              <td class="num">Rp 110 jt</td>
+              <td><span class="sev sev-success"><span class="sev-dot"></span>Aktif</span></td>
+              <td><a href="#" style="color:var(--primary); font-size:12px; text-decoration:none;">Detail</a></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="card-head" style="border-bottom:none; border-top:1px solid var(--line-soft); padding:10px 18px;">
+          <span class="desc" style="margin:0;">5 dari 5 pos ditampilkan</span>
+          <span class="desc mono" style="margin:0;">Total Rp 1,42 M pencairan bulan Mei</span>
+        </div>
+      </div>
+
+      <!-- SPLIT: NPL chart + drill-down detail -->
+      <div class="split-grid even">
+
+        <!-- NPL bar chart -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Performa NPL per pos</h3>
+              <div class="desc">batas wajar 4%, 3 zona aman, 1 perhatian, 1 risiko</div>
+            </div>
+            <div class="seg" style="padding:2px;">
+              <button class="active">Bulan ini</button>
+              <button>Q1 2026</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <svg viewBox="0 0 620 240" width="100%" height="240" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Grafik">
+              <!-- gridlines -->
+              <g stroke-width="1" stroke-dasharray="3 3" style="stroke:var(--color-rule);">
+                <line x1="60" y1="20" x2="600" y2="20"/>
+                <line x1="60" y1="70" x2="600" y2="70"/>
+                <line x1="60" y1="120" x2="600" y2="120"/>
+              </g>
+              <line x1="60" y1="170" x2="600" y2="170" stroke-width="1" style="stroke:var(--color-rule);"/>
+              <!-- y labels -->
+              <g class="axis" font-size="10" style="fill:var(--color-muted-2);">
+                <text x="54" y="24" text-anchor="end">8%</text>
+                <text x="54" y="74" text-anchor="end">6%</text>
+                <text x="54" y="124" text-anchor="end">4%</text>
+                <text x="54" y="174" text-anchor="end">2%</text>
+              </g>
+              <!-- batas wajar 4% -->
+              <line x1="60" y1="120" x2="600" y2="120" stroke-width="1.5" stroke-dasharray="6 4" style="stroke:var(--color-danger);"/>
+              <text x="596" y="115" font-size="10" text-anchor="end" font-weight="600" class="axis" style="fill:var(--color-danger);">batas wajar 4%</text>
+
+              <!-- bars -->
+              <!-- Pusat 2.1% -->
+              <rect x="100" y="117" width="60" height="53" rx="4" style="fill:var(--color-ok);"/>
+              <text x="130" y="110" font-size="11" font-weight="600" text-anchor="middle" class="axis" style="fill:var(--color-ink);">2,1%</text>
+              <text x="130" y="190" font-size="10.5" text-anchor="middle" style="fill:var(--color-muted);">Pusat</text>
+
+              <!-- Utara 2.8% -->
+              <rect x="200" y="100" width="60" height="70" rx="4" style="fill:var(--color-ok);"/>
+              <text x="230" y="93" font-size="11" font-weight="600" text-anchor="middle" class="axis" style="fill:var(--color-ink);">2,8%</text>
+              <text x="230" y="190" font-size="10.5" text-anchor="middle" style="fill:var(--color-muted);">Utara</text>
+
+              <!-- Selatan 4.2% -->
+              <rect x="300" y="65" width="60" height="105" rx="4" style="fill:var(--color-warn);"/>
+              <text x="330" y="58" font-size="11" font-weight="600" text-anchor="middle" class="axis" style="fill:var(--color-ink);">4,2%</text>
+              <text x="330" y="190" font-size="10.5" text-anchor="middle" style="fill:var(--color-muted);">Selatan</text>
+
+              <!-- Timur 6.2% -->
+              <rect x="400" y="15" width="60" height="155" rx="4" style="fill:var(--color-danger);"/>
+              <text x="430" y="10" font-size="11" font-weight="700" text-anchor="middle" class="axis" style="fill:var(--color-danger);">6,2%</text>
+              <text x="430" y="190" font-size="10.5" text-anchor="middle" style="fill:var(--color-muted);">Timur</text>
+
+              <!-- Barat 1.9% -->
+              <rect x="500" y="123" width="60" height="47" rx="4" style="fill:var(--color-ok);"/>
+              <text x="530" y="116" font-size="11" font-weight="600" text-anchor="middle" class="axis" style="fill:var(--color-ink);">1,9%</text>
+              <text x="530" y="190" font-size="10.5" text-anchor="middle" style="fill:var(--color-muted);">Barat</text>
+
+              <!-- agg avg -->
+              <text x="60" y="220" font-size="10.5" class="axis" style="fill:var(--color-muted);">rata-rata agregat: 3,4%</text>
+            </svg>
+
+            <div class="chart-legend">
+              <span><span class="legend-dot" style="background:var(--color-ok);"></span>Sehat (&lt;4%)</span>
+              <span><span class="legend-dot" style="background:var(--color-warn);"></span>Perhatian (4-5%)</span>
+              <span><span class="legend-dot" style="background:var(--color-danger);"></span>Risiko (&gt;5%)</span>
+            </div>
+
+            <div style="margin-top:12px; padding-top:12px; border-top:1px dashed var(--line); font-size:12.5px; color:var(--ink-soft); line-height:1.55;">
+              Tiga pos di zona aman, Selatan menyentuh batas, Timur jauh di atas ambang. Tindak lanjut sudah dijadwalkan minggu depan.
+            </div>
+          </div>
+        </div>
+
+        <!-- Drill-down: Utara -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:4px;">
+                <span class="sev sev-info">POS-002</span>
+                <h3 style="margin:0;">Drill-down, Pos Utara</h3>
+              </div>
+              <div class="desc">dibuka 12 Maret 2019, 1.847 anggota, NPL 2,8%</div>
+            </div>
+            <span class="sev sev-success"><span class="sev-dot"></span>Aktif</span>
+          </div>
+          <div class="card-body">
+
+            <!-- KEPALA POS profile -->
+            <div style="display:flex; gap:14px; align-items:center; padding:12px 14px; background:var(--bg); border:1px solid var(--line); border-radius:10px; margin-bottom:14px;">
+              <div class="avatar-dot" style="width:44px; height:44px; font-size:14px;">HS</div>
+              <div style="flex:1; min-width:0;">
+                <div style="font-size:13.5px; font-weight:600; color:var(--ink);">Hidayat S.</div>
+                <div style="font-size:11px; color:var(--ink-mute); font-family:var(--font-mono); margin-top:2px;">Kepala pos, sejak 2019</div>
+                <div style="font-size:11.5px; color:var(--ink-soft); font-family:var(--font-mono); margin-top:4px;">hidayat.s@kopsp.id, 0812-3456-710</div>
+              </div>
+              <button class="btn"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg></button>
+            </div>
+
+            <!-- Info grid -->
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px 18px; padding:14px; background:var(--bg); border-radius:10px; margin-bottom:14px;">
+              <div>
+                <div class="lbl">Alamat</div>
+                <div style="font-size:12.5px; color:var(--ink); margin-top:3px; line-height:1.5;">Jl. Contoh No. 1, Kota Demo</div>
+              </div>
+              <div>
+                <div class="lbl">Jam operasional</div>
+                <div class="mono" style="font-size:12.5px; color:var(--ink); margin-top:3px;">Sen-Jum 08:00-17:00</div>
+                <div class="mono" style="font-size:11.5px; color:var(--ink-mute); margin-top:2px;">Sab 09:00-13:00</div>
+              </div>
+              <div>
+                <div class="lbl">Batas approval</div>
+                <div class="mono" style="font-size:14px; font-weight:700; color:var(--ink); margin-top:3px;">Rp 25.000.000</div>
+                <div style="font-size:11px; color:var(--ink-mute); margin-top:2px;">di atas itu naik ke Direktur</div>
+              </div>
+              <div>
+                <div class="lbl">Total kas</div>
+                <div class="mono" style="font-size:14px; font-weight:700; color:var(--ink); margin-top:3px;">Rp 184,5 jt</div>
+                <div style="font-size:11px; color:var(--ink-mute); margin-top:2px;">rekonsiliasi 09 Mei</div>
+              </div>
+              <div style="grid-column: 1 / -1; padding-top:10px; border-top:1px dashed var(--line);">
+                <div class="lbl">Rekening operasional</div>
+                <div class="mono" style="font-size:13px; color:var(--ink); margin-top:3px; font-weight:600;">BCA, 2840-1147-558</div>
+                <div style="font-size:11.5px; color:var(--ink-mute); margin-top:2px;">a.n. KopSimpanPinjam Utara</div>
+              </div>
+            </div>
+
+            <!-- Staff list -->
+            <div style="margin-bottom:14px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <div class="lbl">Staff pos</div>
+                <span class="chip" style="padding:2px 8px; font-size:10.5px;">5 orang</span>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:6px;">
+                <div class="unit-row ok" style="padding:8px 12px;">
+                  <div class="unit-icon" style="width:30px; height:30px; font-size:10.5px;">HS</div>
+                  <div class="unit-mid">
+                    <div class="unit-name">Hidayat S. </div>
+                    <div class="unit-metric-row"><span>Kepala pos, manager</span></div>
+                  </div>
+                  <div class="unit-end"><span class="sev sev-info">Manager</span></div>
+                </div>
+
+                <div class="unit-row ok" style="padding:8px 12px;">
+                  <div class="unit-icon" style="width:30px; height:30px; font-size:10.5px;">AP</div>
+                  <div class="unit-mid">
+                    <div class="unit-name">Anita Permatasari</div>
+                    <div class="unit-metric-row"><span>Teller</span></div>
+                  </div>
+                  <div class="unit-end"><span class="sev sev-low">Staff</span></div>
+                </div>
+
+                <div class="unit-row ok" style="padding:8px 12px;">
+                  <div class="unit-icon" style="width:30px; height:30px; font-size:10.5px;">RP</div>
+                  <div class="unit-mid">
+                    <div class="unit-name">Reza Pahlevi</div>
+                    <div class="unit-metric-row"><span>Account officer</span></div>
+                  </div>
+                  <div class="unit-end"><span class="sev sev-low">Staff</span></div>
+                </div>
+
+                <div class="unit-row warn" style="padding:8px 12px;">
+                  <div class="unit-icon" style="width:30px; height:30px; font-size:10.5px;">JR</div>
+                  <div class="unit-mid">
+                    <div class="unit-name">Joko Riyanto</div>
+                    <div class="unit-metric-row"><span>Collector lapangan</span></div>
+                  </div>
+                  <div class="unit-end"><span class="sev sev-medium">Lapangan</span></div>
+                </div>
+
+                <div class="unit-row ok" style="padding:8px 12px;">
+                  <div class="unit-icon" style="width:30px; height:30px; font-size:10.5px;">NP</div>
+                  <div class="unit-mid">
+                    <div class="unit-name">Nadya Putri</div>
+                    <div class="unit-metric-row"><span>Admin</span></div>
+                  </div>
+                  <div class="unit-end"><span class="sev sev-low">Staff</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div style="display:flex; gap:8px; flex-wrap:wrap; padding-top:12px; border-top:1px dashed var(--line);">
+              <button class="btn btn-primary"><svg class="ic" aria-hidden="true"><use href="#i-cog"/></svg>Edit pengaturan</button>
+              <button class="btn"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Lihat anggota</button>
+              <button class="btn"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Export</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="foot">
+        <span>Data USP real-time, sync ke Finance konsolidasi nightly, 5 pos di area Jakarta</span>
+        <span style="display:flex; align-items:center; gap:6px;">system online, v2.0-uipro</span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="engine.js"></script>
+<script src="goods.js"></script>
+<script src="koin.js"></script>
+<script src="charts.js"></script>
+<script src="anim.js"></script>
+</body>
+</html>

@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Demo aplikasi simpan pinjam koperasi dengan data karangan.">
+<title>Portal anggota, KopSimpanPinjam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="asli.css">
+<style>
+  body { background: var(--color-paper-2); }
+  .member-app {
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+  }
+  .member-header {
+    background: var(--indigo-700);
+    color: var(--color-cotton);
+    padding: 24px 20px 32px;
+    position: relative;
+  }
+  .member-header .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .member-header .brand-line {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 600; opacity: 0.95;
+  }
+  .member-header .brand-mark {
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    background: color-mix(in oklab, var(--color-cotton) 20%, transparent);
+  }
+  .member-header .icons {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .member-header .bell {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--color-cotton) 15%, transparent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    position: relative;
+    color: var(--color-cotton);
+  }
+  .member-header .bell::after {
+    content: "";
+    position: absolute;
+    top: 8px; right: 8px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--amber-500);
+    border: 2px solid var(--indigo-700);
+  }
+  .member-header .greet { font-size: 13px; opacity: 0.9; }
+  .member-header .name { font-size: 20px; font-weight: 700; margin-top: 2px; }
+  .member-header .stat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .member-header .stat-item { font-size: 11.5px; opacity: 0.85; }
+  .member-header .stat-item strong {
+    display: block; font-size: 16px; color: var(--color-cotton); opacity: 1; margin-top: 2px;
+  }
+  .member-main { flex: 1; padding: 18px 16px 100px; }
+  .member-card {
+    background: var(--color-cotton);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 14px;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-xs);
+  }
+  .member-card h3 { font-size: 14px; margin: 0 0 12px; }
+  .member-saldo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin: 0 0 12px;
+  }
+  .member-saldo {
+    background: var(--slate-50);
+    border-radius: 10px;
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .member-saldo .lbl {
+    font-size: 10.5px;
+    color: var(--ink-mute);
+    
+    
+    font-weight: 600;
+  }
+  .member-saldo .amt { font-size: 14px; font-weight: 700; margin-top: 4px; font-family: "JetBrains Mono", monospace; }
+  .member-quick-action {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .member-quick-action a {
+    background: var(--indigo-50);
+    border: 1px solid var(--indigo-100);
+    padding: 16px 14px;
+    border-radius: 12px;
+    text-align: center;
+    color: var(--indigo-700);
+    font-weight: 600;
+    font-size: 13.5px;
+    text-decoration: none;
+    transition: transform 0.12s, box-shadow 0.12s;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+  }
+  .member-quick-action a.secondary {
+    background: var(--emerald-50);
+    border-color: var(--emerald-100);
+    color: var(--emerald-700);
+  }
+  .member-quick-action a:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+  .member-quick-action .ic { font-size: 18px; }
+  .member-bottom-nav {
+    position: sticky;
+    bottom: 0;
+    background: var(--color-cotton);
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 8px 4px;
+  }
+  .member-bottom-nav a {
+    text-align: center;
+    padding: 6px;
+    color: var(--ink-mute);
+    font-size: 11px;
+    text-decoration: none;
+  }
+  .member-bottom-nav a.active { color: var(--indigo-600); font-weight: 600; }
+  .member-bottom-nav a .ic { display: block; font-size: 18px; margin-bottom: 2px; }
+  .loan-progress-mini {
+    background: var(--slate-100);
+    height: 6px;
+    border-radius: 3px;
+    overflow: hidden;
+    margin: 8px 0;
+  }
+  .loan-progress-mini > i { display: block; height: 100%; background: var(--emerald-500); }
+  .loan-row {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 10px;
+  }
+  .loan-row:last-child { margin-bottom: 0; }
+  .loan-row .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .loan-row .code { font-size: 11.5px; color: var(--ink-mute); font-family: "JetBrains Mono", monospace; }
+  .loan-row .purpose { font-size: 14px; font-weight: 600; }
+  .loan-row .nominal {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+  .loan-row .nominal strong { color: var(--ink); }
+  .loan-row .next {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    background: var(--amber-50);
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-top: 8px;
+  }
+  .loan-row .next strong { color: var(--amber-600); }
+  .total-line {
+    background: var(--indigo-50);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+  }
+  .total-line strong {
+    font-size: 15px;
+    color: var(--indigo-700);
+    font-family: "JetBrains Mono", monospace;
+  }
+  .tx-list { display: flex; flex-direction: column; gap: 2px; margin: -6px -4px 0; }
+  .tx-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 4px;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 13px;
+  }
+  .tx-item:last-child { border-bottom: none; }
+  .tx-item .left .label { font-weight: 500; }
+  .tx-item .left .date { font-size: 11.5px; color: var(--ink-mute); }
+  .tx-item .amt { font-weight: 700; font-family: "JetBrains Mono", monospace; font-size: 13px; }
+  .tx-item .amt.in { color: var(--emerald-600); }
+  .tx-item .amt.out { color: var(--red-600); }
+  .lihat-link {
+    display: block;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--indigo-600);
+    font-weight: 500;
+    margin-top: 12px;
+    padding: 8px;
+  }
+  .sub-note {
+    font-size: 12px;
+    color: var(--ink-mute);
+    margin-top: 10px;
+    line-height: 1.55;
+  }
+  @media (min-width: 720px) {
+    .member-app { box-shadow: 0 0 40px rgba(15,23,42,0.05); }
+    body { padding: 0; }
+  }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style id="samar-instansi">.brand-name,.brand-label,.brand-head .brand-text,.auth-brand-head .b-name,.member-header .parent,.member-header .unit,.member-header .name-unit{filter:blur(5px);user-select:none}</style>
+</head>
+<body data-page="portal-anggota">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 12L12 3l9 9"/><path d="M5 10v10h14V10"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></symbol>
+    <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M11 3 8 9l4 12 4-12-3-6"/><path d="M2 9h20"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M16 8H8"/><path d="M16 12H8"/><path d="M13 16H8"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="m2 7 1-4h18l1 4"/><path d="M3 7v13a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V7"/><path d="M3 7c0 1.66 1.34 3 3 3s3-1.34 3-3"/><path d="M9 7c0 1.66 1.34 3 3 3s3-1.34 3-3"/><path d="M15 7c0 1.66 1.34 3 3 3s3-1.34 3-3"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-4 7 4"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/></symbol>
+    <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><polyline points="6 15 12 9 18 15"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></symbol>
+    <symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="M16.71 13.88l.7.71-2.82 2.82"/></symbol>
+    <symbol id="i-pie" viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+    <symbol id="i-credit" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="12" r="2"/><line x1="14" y1="10" x2="20" y2="10"/><line x1="14" y1="14" x2="20" y2="14"/></symbol>
+    <symbol id="i-cycle" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/><path d="M20.49 15a9 9 0 0 1-14.85 3.36L1 14"/></symbol>
+    <symbol id="i-percent" viewBox="0 0 24 24"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+    <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="i-bar" viewBox="0 0 24 24"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z"/><path d="M19 14l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z"/><path d="M5 17l.6 1.5 1.5.6-1.5.6L5 21.2l-.6-1.5-1.5-.6 1.5-.6z"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3 11l18-8v18l-18-8"/><path d="M11 18l-2 4h-2l-2-4"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M20.5 3.5A11.7 11.7 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6A11.9 11.9 0 0 0 12 24c6.6 0 12-5.4 12-12 0-3.2-1.3-6.2-3.5-8.5z" fill="currentColor" stroke="none"/><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.2-.7.2-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3 2.1 3.2 5.1 4.5c.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4 0-.2-.3-.2-.5-.3z" fill="white" stroke="none"/></symbol>
+    <symbol id="i-clock-history" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/><polyline points="3 12 5 10 7 12"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  </defs>
+</svg>
+
+
+<div class="member-app">
+
+  <!-- ============== HEADER ============== -->
+  <header class="member-header">
+    <div class="top-row">
+      <div class="brand-line">
+        <span class="brand-mark"></span>
+        <span class="brand-label">
+        <span class="name">Koperasi Simpan Pinjam</span>
+        <span class="parent">Koperasi Demo</span>
+      </span>
+      </div>
+      <div class="icons">
+        <span class="bell">🔔</span>
+        <span class="avatar" style="background: color-mix(in oklab, var(--color-cotton) 20%, transparent); color:var(--color-cotton);">AS</span>
+      </div>
+    </div>
+
+    <div class="greet">Halo, Pak Ahmad</div>
+    <div class="name">Ahmad Saputra</div>
+
+    <div class="stat-row">
+      <div class="stat-item">
+        Total simpanan
+        <strong>Rp 8,45 jt</strong>
+      </div>
+      <div class="stat-item">
+        Pinjaman aktif
+        <strong>2 pinjaman</strong>
+      </div>
+      <div class="stat-item">
+        Cicilan jatuh tempo
+        <strong>5 hari lagi</strong>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============== MAIN ============== -->
+  <main class="member-main">
+
+    <!-- Card 1: saldo simpanan -->
+    <div class="member-card">
+      <h3>Saldo simpanan saya</h3>
+      <div class="member-saldo-grid">
+        <div class="member-saldo">
+          <div class="lbl">Pokok</div>
+          <div class="amt">Rp 500rb</div>
+        </div>
+        <div class="member-saldo">
+          <div class="lbl">Wajib</div>
+          <div class="amt">Rp 2,45 jt</div>
+        </div>
+        <div class="member-saldo">
+          <div class="lbl">Sukarela</div>
+          <div class="amt">Rp 5,5 jt</div>
+        </div>
+      </div>
+      <div class="sub-note">
+        Setoran wajib bulan Mei sebesar Rp 50.000 sudah dipotong otomatis dari payroll pada 5 Mei 2026.
+      </div>
+      <a href="#" class="lihat-link">Lihat riwayat lengkap</a>
+    </div>
+
+    <!-- Card 2: pinjaman aktif -->
+    <div class="member-card">
+      <h3>Pinjaman aktif</h3>
+
+      <div class="loan-row">
+        <div class="head">
+          <div>
+            <div class="code">PINJ-2025-0089</div>
+            <div class="purpose">Renovasi rumah</div>
+          </div>
+          <span class="badge badge-emerald">Lancar</span>
+        </div>
+        <div class="nominal">Sisa <strong>Rp 17,5 jt</strong> dari Rp 30 jt</div>
+        <div class="loan-progress-mini"><i style="width: 42%;"></i></div>
+        <div style="font-size:11.5px; color:var(--ink-mute);">42% sudah terbayar, sisa 18 cicilan</div>
+        <div class="next">
+          Cicilan berikut, <strong>15 Mei 2026</strong>, sebesar Rp 2,85 jt
+        </div>
+      </div>
+
+      <div class="loan-row">
+        <div class="head">
+          <div>
+            <div class="code">PINJ-2026-0017</div>
+            <div class="purpose">Modal warung</div>
+          </div>
+          <span class="badge badge-emerald">Lancar</span>
+        </div>
+        <div class="nominal">Sisa <strong>Rp 31,0 jt</strong> dari Rp 15 jt top-up</div>
+        <div class="loan-progress-mini"><i style="width: 33%;"></i></div>
+        <div style="font-size:11.5px; color:var(--ink-mute);">33% sudah terbayar, sisa 16 cicilan</div>
+        <div class="next">
+          Cicilan berikut, <strong>15 Mei 2026</strong>, sebesar Rp 2,725 jt
+        </div>
+      </div>
+
+      <div class="total-line">
+        <span>Total cicilan bulan ini</span>
+        <strong>Rp 5.575.000</strong>
+      </div>
+    </div>
+
+    <!-- Card 3: quick actions -->
+    <div class="member-card">
+      <h3>Yang bisa Anda lakukan</h3>
+      <div class="member-quick-action">
+        <a href="#">
+          <span class="ic">＋</span>
+          Ajukan pinjaman
+        </a>
+        <a href="#" class="secondary">
+          <span class="ic">✓</span>
+          Bayar cicilan sekarang
+        </a>
+        <a href="#">
+          <span class="ic">＋</span>
+          Setor simpanan
+        </a>
+        <a href="#" class="secondary">
+          <span class="ic">↓</span>
+          Tarik simpanan
+        </a>
+      </div>
+    </div>
+
+    <!-- Card 4: pengingat -->
+    <div class="member-card">
+      <h3>Pengingat</h3>
+      <div class="callout callout-warn" style="margin: 0;">
+        Cicilan PINJ-2025-0089 jatuh tempo 5 hari lagi pada 15 Mei. Pastikan saldo BCA Anda cukup untuk autodebet, atau bisa bayar manual lewat menu "Bayar cicilan sekarang" di atas.
+      </div>
+    </div>
+
+    <!-- Card 5: riwayat transaksi -->
+    <div class="member-card">
+      <h3>Riwayat transaksi terakhir</h3>
+      <div class="tx-list">
+        <div class="tx-item">
+          <div class="left">
+            <div class="label">Setoran simpanan sukarela</div>
+            <div class="date">8 Mei 2026, 09:14</div>
+          </div>
+          <div class="amt in">+Rp 250.000</div>
+        </div>
+        <div class="tx-item">
+          <div class="left">
+            <div class="label">Cicilan PINJ-2026-0017</div>
+            <div class="date">15 Apr 2026, 10:02</div>
+          </div>
+          <div class="amt out">−Rp 2.725.000</div>
+        </div>
+        <div class="tx-item">
+          <div class="left">
+            <div class="label">Cicilan PINJ-2025-0089</div>
+            <div class="date">15 Apr 2026, 10:01</div>
+          </div>
+          <div class="amt out">−Rp 2.850.000</div>
+        </div>
+        <div class="tx-item">
+          <div class="left">
+            <div class="label">Setoran wajib April, payroll</div>
+            <div class="date">5 Apr 2026, 06:00</div>
+          </div>
+          <div class="amt in">+Rp 50.000</div>
+        </div>
+        <div class="tx-item">
+          <div class="left">
+            <div class="label">Pencairan PINJ-2026-0017</div>
+            <div class="date">12 Mar 2026, 14:48</div>
+          </div>
+          <div class="amt in">+Rp 15.000.000</div>
+        </div>
+      </div>
+      <a href="#" class="lihat-link">Lihat semua transaksi</a>
+    </div>
+
+    <p style="text-align:center; font-size:11px; color:var(--ink-mute); padding: 12px 8px 0;">
+      KopSimpanPinjam, v1.0, butuh bantuan? Hubungi pengurus cabang Anda.
+    </p>
+
+  </main>
+
+  <!-- ============== BOTTOM NAV ============== -->
+  <nav class="member-bottom-nav">
+    <a href="#" class="active">
+      <span class="ic">⌂</span>
+      Beranda
+    </a>
+    <a href="#">
+      <span class="ic">◇</span>
+      Simpanan
+    </a>
+    <a href="#">
+      <span class="ic">▦</span>
+      Pinjaman
+    </a>
+    <a href="#">
+      <span class="ic">◈</span>
+      Profil
+    </a>
+  </nav>
+
+</div>
+
+<script src="engine.js"></script>
+<script src="goods.js"></script>
+<script src="koin.js"></script>
+<script src="charts.js"></script>
+<script src="anim.js"></script>
+</body>
+</html>
