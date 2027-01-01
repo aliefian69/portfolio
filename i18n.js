@@ -1,6 +1,7 @@
 // i18n.js — engine bilingual. Pasang SETELAH content.js.
 // Markup: data-i18n="ns.key" (teks), data-i18n-html (boleh innerHTML),
-//         data-i18n-attr="placeholder:ns.key" (atribut), data-lang-btn="id|en" (tombol).
+//         data-i18n-attr="placeholder:ns.key" (atribut).
+// Teks awal ditulis server-side (_alat/bangun_seo.mjs); skrip ini hanya menyamakan ulang dengan bahasa halaman.
 (function () {
   function get(key) {
     return key.split('.').reduce(function (o, k) { return o && o[k]; }, window.COPY);
@@ -12,8 +13,9 @@
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var entry = get(el.getAttribute('data-i18n'));
       if (!entry || entry[lang] == null) return;
-      if (el.hasAttribute('data-i18n-html')) el.innerHTML = entry[lang];
-      else el.textContent = entry[lang];
+      /* sudah sama dengan teks dari server: jangan disentuh (tanpa kedip, tanpa ganti simpul) */
+      if (el.hasAttribute('data-i18n-html')) { if (el.innerHTML !== entry[lang]) el.innerHTML = entry[lang]; }
+      else if (el.textContent !== entry[lang]) el.textContent = entry[lang];
     });
     document.querySelectorAll('[data-i18n-attr]').forEach(function (el) {
       el.getAttribute('data-i18n-attr').split(',').forEach(function (pair) {
@@ -23,18 +25,10 @@
         if (entry && entry[lang] != null) el.setAttribute(p[0].trim(), entry[lang]);
       });
     });
-    document.querySelectorAll('[data-lang-btn]').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang-btn') === lang));
-    });
-    try { localStorage.setItem('portoLang', lang); } catch (e) {}
   }
   window.setLang = apply;
+  /* bahasa ditentukan alamat halaman (/ = EN, /id/ = ID); tombol EN/ID adalah tautan ke alamat itu */
   document.addEventListener('DOMContentLoaded', function () {
-    var saved = 'en';
-    try { saved = localStorage.getItem('portoLang') || 'en'; } catch (e) {}
-    apply(saved);
-    document.querySelectorAll('[data-lang-btn]').forEach(function (b) {
-      b.addEventListener('click', function () { apply(b.getAttribute('data-lang-btn')); });
-    });
+    apply(document.documentElement.lang);
   });
 })();

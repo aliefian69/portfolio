@@ -1,6 +1,13 @@
 // Interaksi halaman: kartu karya + laci detail, alur animasi, galeri berjalan, jalur, kontak.
+// Isi awal halaman ditulis server-side oleh _alat/bangun_seo.mjs (supaya terbaca tanpa JavaScript).
+// Wadah yang sudah berisi tidak digambar ulang; kode gambar di bawah hanya cadangan untuk wadah kosong.
 (function () {
   var $ = function (id) { return document.getElementById(id); };
+  /* data-root = jalur ke akar situs ("" di beranda, "../" di /id/, "../../" di halaman proyek) */
+  var ROOT = document.documentElement.getAttribute('data-root') || '';
+  var u = function (p) { return ROOT + p; };
+  window.LANG = window.LANG || (document.documentElement.lang === 'id' ? 'id' : 'en');
+  var fill = function (id, html) { if (!$(id).children.length) $(id).innerHTML = html(); };
   var all = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
   var esc = function (s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
@@ -21,18 +28,18 @@
   var times = function (n, fn) { return Array.from({ length: n }, function (_, i) { return fn(i); }).join(''); };
 
   /* kartu karya */
-  $('cards').innerHTML = meta.map(function (m) {
+  fill('cards', function () { return meta.map(function (m) {
     var k = 'c.' + m.id + '.';
     return '<button type="button" class="card reveal" data-case="' + m.id + '" data-area="' + m.area + '">' +
-      '<span class="thumb"><img src="' + esc(byId[m.id].shot) + '" alt="" loading="lazy"></span>' +
+      '<span class="thumb"><img src="' + esc(u(byId[m.id].shot)) + '" alt="" loading="lazy"></span>' +
       i18n('work.' + m.kind, 'span', 'kind ' + m.kind) +
       i18n(k + 'title', 'span', 'title') +
       '<span class="metric">' + i18n(k + 'big', 'b') + i18n(k + 'bigLabel', 'span') + '</span></button>';
-  }).join('');
+  }).join(''); });
 
-  $('filters').innerHTML = ['all', 'sales', 'ops', 'finance', 'content'].map(function (f) {
+  fill('filters', function () { return ['all', 'sales', 'ops', 'finance', 'content'].map(function (f) {
     return '<button type="button" data-filter="' + f + '" aria-pressed="' + (f === 'all') + '" data-i18n="work.' + f + '"></button>';
-  }).join('');
+  }).join(''); });
   /* tiga unggulan sudah tampil besar di atas, jadi tidak diulang di "Semua" */
   var FEATURED = ['trading-bot', 'farm-hp', 'cold-outreach-engine'];
   function applyFilter(f) {
@@ -55,25 +62,25 @@
   });
 
   /* tiga proyek unggulan */
-  $('feats').innerHTML = FEATURED.map(function (id) {
+  fill('feats', function () { return FEATURED.map(function (id) {
     var m = meta.filter(function (x) { return x.id === id; })[0], k = 'c.' + id + '.';
     return '<article class="feat reveal">' +
       '<button type="button" class="feat-shot" data-case="' + id + '" aria-label="' + esc(tr(window.COPY.c[id].title)) + '">' +
-      '<img src="' + esc(byId[id].shot) + '" alt="" loading="lazy"></button>' +
+      '<img src="' + esc(u(byId[id].shot)) + '" alt="" loading="lazy"></button>' +
       '<div class="feat-text">' + i18n('work.' + m.kind, 'span', 'kind ' + m.kind) + i18n(k + 'title', 'h3') + i18n(k + 'problem', 'p') +
       '<ul class="built">' + times(Math.min(3, m.built), function (i) { return i18n(k + 'b' + i, 'li'); }) + '</ul>' +
       '<ul class="feat-nums">' + times(m.results, function (i) { return '<li>' + i18n(k + 'v' + i, 'b') + i18n(k + 'l' + i, 'span') + '</li>'; }) + '</ul>' +
       i18n(k + 'note', 'p', 'note') +
       '<button type="button" class="btn" data-case="' + id + '">' + i18n('feat.open', 'span') + '</button></div></article>';
-  }).join('');
+  }).join(''); });
 
   /* laci detail */
   var drawer = $('drawer'), current = 0, timers = [];
   function shot(s) {
     var img = isVideo(s.src) ? s.poster : s.src;
-    return '<button type="button" class="shot' + (s.type === 'phone' ? ' tall' : '') + '" data-src="' + esc(s.src) + '"' +
-      (s.poster ? ' data-poster="' + esc(s.poster) + '"' : '') + ' data-cap="' + esc(s.caption) + '">' +
-      '<span class="frame"><img src="' + esc(img) + '" alt="' + esc(s.caption) + '" loading="lazy">' +
+    return '<button type="button" class="shot' + (s.type === 'phone' ? ' tall' : '') + '" data-src="' + esc(u(s.src)) + '"' +
+      (s.poster ? ' data-poster="' + esc(u(s.poster)) + '"' : '') + ' data-cap="' + esc(s.caption) + '">' +
+      '<span class="frame"><img src="' + esc(u(img)) + '" alt="' + esc(s.caption) + '" loading="lazy">' +
       (isVideo(s.src) ? '<i class="play">▶ ' + esc(s.duration) + '</i>' : '') + '</span>' +
       '<span class="cap">' + esc(s.caption) + '</span></button>';
   }
@@ -94,7 +101,7 @@
       '<button type="button" class="btn ghost small" data-step="1">' + i18n('work.next', 'span') + '</button>' +
       '<button type="button" class="btn small" data-shut>' + i18n('work.close', 'span') + '</button></div>' +
       '<h3 id="drawerTitle" data-i18n="' + k + 'title">' + esc(tr(window.COPY.c[m.id].title)) + '</h3>' +
-      (c.demo ? '<a class="btn live" href="' + esc(c.demo) + '" target="_blank" rel="noopener">' + i18n('work.live', 'span') + '</a>' : '') +
+      (c.demo ? '<a class="btn live" href="' + esc(u(c.demo)) + '" target="_blank" rel="noopener">' + i18n('work.live', 'span') + '</a>' : '') +
       '<ul class="nums">' + times(m.results, function (i) { return '<li>' + i18n(k + 'v' + i, 'b') + i18n(k + 'l' + i, 'span') + '</li>'; }) + '</ul>' +
       i18n(k + 'note', 'p', 'note') +
       '<div class="run">' + i18n('work.run', 'h4') + '<button type="button" class="btn ghost small" data-replay>' + i18n('work.replay', 'span') + '</button></div>' +
@@ -137,7 +144,14 @@
   function move(dir) { if (gallery.length > 1) show(at + dir, dir); }
   document.addEventListener('click', function (e) {
     var card = e.target.closest('[data-case]');
-    if (card) return openCase(indexOf(card.dataset.case));
+    if (card) {
+      /* tautan sungguhan ke halaman proyek: klik biasa membuka laci, Ctrl/Shift/klik tengah membuka halaman */
+      if (card.tagName === 'A') {
+        if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+      }
+      return openCase(indexOf(card.dataset.case));
+    }
     var el = e.target.closest('[data-src]');
     if (!el) return;
     var group = el.closest('.shots, #reels, #visuals');
@@ -177,15 +191,17 @@
 
   /* galeri berjalan: isi digandakan supaya putarannya mulus */
   function tile(item, kind, copy) {
-    return '<button type="button" class="tile" data-src="' + esc(item.src) + '" data-cap="' + esc(item.caption) + '"' +
-      (item.poster ? ' data-poster="' + esc(item.poster) + '"' : '') + (copy ? ' tabindex="-1" aria-hidden="true"' : '') + '>' +
-      '<img src="' + esc(kind === 'reel' ? item.poster : item.src) + '" alt="' + esc(item.caption) + '" loading="lazy">' +
+    return '<button type="button" class="tile" data-src="' + esc(u(item.src)) + '" data-cap="' + esc(item.caption) + '"' +
+      (item.poster ? ' data-poster="' + esc(u(item.poster)) + '"' : '') + (copy ? ' tabindex="-1" aria-hidden="true"' : '') + '>' +
+      '<img src="' + esc(u(kind === 'reel' ? item.poster : item.src)) + '" alt="' + esc(item.caption) + '" loading="lazy">' +
       '<span>' + esc(item.caption) + '</span></button>';
   }
   [['reels', 'reel', window.CREATIVE.reels], ['visuals', 'visual', window.CREATIVE.visuals]].forEach(function (g) {
-    $(g[0]).innerHTML = [false, true].map(function (copy) {
-      return g[2].map(function (item) { return tile(item, g[1], copy); }).join('');
-    }).join('');
+    fill(g[0], function () {
+      return [false, true].map(function (copy) {
+        return g[2].map(function (item) { return tile(item, g[1], copy); }).join('');
+      }).join('');
+    });
   });
   all('#reels .tile').forEach(function (el) {
     el.addEventListener('mouseenter', function () {
@@ -199,34 +215,34 @@
 
   /* kontak */
   var href = { email: 'mailto:', whatsapp: 'https://wa.me/', linkedin: '', tiktok: '', youtube: '' };
-  $('links').innerHTML = Object.keys(href).filter(function (k) { return window.CONTACT[k]; }).map(function (key) {
+  fill('links', function () { return Object.keys(href).filter(function (k) { return window.CONTACT[k]; }).map(function (key) {
     var v = window.CONTACT[key];
     var label = i18n('contact.' + key, 'span');
     return '<li>' + (v
       ? '<a class="btn" href="' + esc(href[key] + v) + '" target="_blank" rel="noopener">' + label + '</a>'
       : '<span class="btn off">' + label + i18n('contact.missing', 'small') + '</span>') + '</li>';
-  }).join('');
+  }).join(''); });
 
   /* empat layanan, jumlah sistemnya dihitung dari kartu */
-  $('svc').innerHTML = ['ops', 'sales', 'finance', 'content'].map(function (area) {
+  fill('svc', function () { return ['ops', 'sales', 'finance', 'content'].map(function (area) {
     var n = meta.filter(function (m) { return m.area === area; }).length, k = 'svc.' + area + '.';
     return '<li class="reveal">' + i18n('work.' + area, 'h3') + i18n(k + 'p', 'p') +
       '<ul>' + times(3, function (i) { return i18n(k + 'i' + i, 'li'); }) + '</ul>' +
       '<button type="button" data-area-pick="' + area + '">' + i18n('svc.see', 'span') + '<b>' + n + '</b></button></li>';
-  }).join('');
+  }).join(''); });
   $('svc').addEventListener('click', function (e) {
     var b = e.target.closest('[data-area-pick]');
     if (b) window.pickArea(b.dataset.areaPick);
   });
 
   /* alat, dikelompokkan, dengan proyek yang membuktikannya */
-  $('skillList').innerHTML = window.SKILLS.map(function (g) {
+  fill('skillList', function () { return window.SKILLS.map(function (g) {
     return '<div class="reveal">' + i18n('skills.' + g.key, 'dt') + '<dd><ul class="chips">' +
       g.tools.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul><p class="used">' +
       i18n('skills.used', 'span') + g.cases.map(function (id) {
         return '<button type="button" data-case="' + id + '">' + i18n('c.' + id + '.title', 'span') + '</button>';
       }).join('') + '</p></dd></div>';
-  }).join('');
+  }).join(''); });
 
   /* muncul saat digulir, garis progres, sorot kursor */
   var seen = new IntersectionObserver(function (entries) {
